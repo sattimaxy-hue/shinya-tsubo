@@ -24,3 +24,4 @@ presented by GAME SALOON
 ## 使用音声
 
 先生のセリフボイスは VOICEVOX で生成しています：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん
+- v1.3（2026-12-11）：SEを改良（PERFECTや金のツボを倍音ベル音に、押し音・割れ音・警告音などを刷新）。ランキングを Firebase Firestore で共有化（全端末で同じランキングが見える。接続できない環境では端末内ランキングに自動切替）

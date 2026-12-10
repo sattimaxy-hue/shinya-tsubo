@@ -464,7 +464,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="bestTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v1.2　presented by GAME SALOON</div>
+        <div class="credit">v1.3　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -513,7 +513,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v1.2　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v1.3　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -602,6 +602,22 @@ body.playing .timebox .t{font-size:20px}
   </nav>
 </div>
 
+<script type="module">
+// 共有ランキング（Firebase Firestore）。設定が無い／読み込み失敗時は端末内ランキングに自動フォールバック。
+try{
+  const cfg={"apiKey":"AIzaSyCfkdU2jPy_jhTmGlftlYxUXjVeZFQY_DI","authDomain":"shinya-tsubo.firebaseapp.com","projectId":"shinya-tsubo","storageBucket":"shinya-tsubo.firebasestorage.app","messagingSenderId":"151720914149","appId":"1:151720914149:web:fc8a599b10131a734b380c"};
+  if(cfg&&cfg.apiKey){
+    const {initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js');
+    const fs=await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js');
+    const fdb=fs.getFirestore(initializeApp(cfg));
+    window.FBDB={collection(name){const col=fs.collection(fdb,name);const api={_q:null,
+      orderBy(f,d){api._q=fs.query(col,fs.orderBy(f,d));return api},
+      limit(n){api._q=fs.query(api._q||col,fs.limit(n));return api},
+      onSnapshot(ok,err){return fs.onSnapshot(api._q||col,s=>ok({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),err)},
+      add(data){return fs.addDoc(col,data)}};return api}};
+  }
+}catch(e){}
+</script>
 <script>
 (()=>{
 const W=800,H=600;
@@ -816,24 +832,29 @@ function noise(d,v,fq,q){if(!soundOn||!ac||VOL.se<=0)return;v*=VOL.se*1.25;
 document.addEventListener('pointerdown',e=>{audioUnlock();const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled&&b.id!=='spBtn')sfx.ui()},true);
 let vibOn=true;try{vibOn=localStorage.getItem('tsubo-vib')!=='0'}catch(e){}
 function buzz(p){if(vibOn&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+function bell(f,d,v,delay){ // 倍音つきベル（澄んだチーン）
+  const go=()=>{tone(f,d,'sine',v);tone(f*2.76,d*.55,'sine',v*.32);tone(f*5.4,d*.28,'sine',v*.1)};
+  if(delay)setTimeout(go,delay*1000);else go()}
+function thump(v){tone(130,.13,'sine',v||.3,46);noise(.05,.16,900,.8)} // 体を押すドスッ
 const sfx={
-  press(){tone(170,.11,'sine',.28,55);noise(.05,.22,1800,.8)},
-  ui(){tone(1250,.045,'triangle',.07,900);noise(.02,.05,4000,1)},
-  perfect(){buzz(14);const k=1+Math.min(S?S.combo:0,30)*.02;tone(880*k,.08,'square',.09);setTimeout(()=>tone(1320*k,.14,'square',.08),60)},
-  good(){buzz(8);tone(660,.1,'square',.08)},
-  gold(){buzz([16,40,16]);[880,1100,1320,1760].forEach((f,i)=>setTimeout(()=>tone(f,.12,'triangle',.12),i*60))},
-  miss(){buzz(28);tone(220,.15,'sawtooth',.06,140)},
-  ouch(){buzz(70);tone(300,.3,'sawtooth',.12,90)},
-  expire(){tone(330,.2,'triangle',.06,200)},
-  tick(){tone(1568,.05,'sine',.05)},
-  milestone(c){const b=c>=30?784:c>=20?659:c>=10?587:523;[1,1.25,1.5,2].forEach((m,i)=>setTimeout(()=>tone(b*m,.16,'square',.09),i*70))},
-  brk(){buzz(40);tone(440,.35,'sawtooth',.08,110)},
-  lock(){tone(1320,.05,'square',.07);setTimeout(()=>tone(1760,.07,'square',.07),45)},
-  crack(){tone(1200,.06,'square',.07,600);setTimeout(()=>tone(500,.08,'triangle',.07),40)},
-  boss(){[110,98,82].forEach((f,i)=>setTimeout(()=>tone(f,.4,'sawtooth',.12),i*220))},
-  ready(){[784,988,1175].forEach((f,i)=>setTimeout(()=>tone(f,.1,'triangle',.1),i*60))},
-  special(){tone(220,.6,'sawtooth',.1,1760);setTimeout(()=>[1047,1319,1568,2093].forEach((f,i)=>setTimeout(()=>tone(f,.15,'square',.08),i*50)),400)},
-  clear(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.18,'square',.08),i*90))},
+  press(){thump(.32);noise(.04,.14,2600,.9)},
+  ui(){tone(1250,.045,'triangle',.06,900);noise(.02,.04,4200,1)},
+  perfect(){buzz(14);const k=1+Math.min(S?S.combo:0,30)*.02;bell(880*k,.22,.13);bell(1318*k,.34,.11,.06);noise(.07,.045,6400,.6)},
+  good(){buzz(8);bell(660,.16,.09);tone(990,.07,'sine',.05)},
+  gold(){buzz([16,40,16]);[880,1108,1318,1760].forEach((f,i)=>bell(f,.3,.11,i*.055));noise(.16,.05,7200,.5)},
+  miss(){buzz(28);tone(220,.16,'triangle',.07,130);noise(.05,.05,500,.8)},
+  ouch(){buzz(70);tone(300,.3,'sawtooth',.11,90);noise(.12,.1,700,.7)},
+  expire(){tone(330,.22,'triangle',.055,190)},
+  tick(){tone(1568,.05,'sine',.045)},
+  milestone(c){const b=c>=30?784:c>=20?659:c>=10?587:523;[1,1.25,1.5,2].forEach((m,i)=>bell(b*m,.22,.1,i*.07))},
+  brk(){buzz(40);tone(440,.35,'sawtooth',.07,110);noise(.1,.06,600,.8)},
+  lock(){bell(1318,.1,.07);bell(1760,.14,.07,.045)},
+  crack(){noise(.03,.2,2400,.7);setTimeout(()=>noise(.04,.16,1500,.8),35);setTimeout(()=>tone(480,.07,'triangle',.06),45)},
+  boss(){[110,98,82].forEach((f,i)=>setTimeout(()=>{tone(f,.4,'sawtooth',.11);thump(.2)},i*220))},
+  ready(){[784,988,1175].forEach((f,i)=>bell(f,.16,.09,i*.06))},
+  warn(){tone(196,.16,'square',.08);setTimeout(()=>tone(196,.22,'square',.08),180)},
+  special(){tone(220,.6,'sawtooth',.09,1760);setTimeout(()=>[1047,1319,1568,2093].forEach((f,i)=>bell(f,.2,.09,i*.05)),400)},
+  clear(){[523,659,784,1046].forEach((f,i)=>bell(f,.26,.1,i*.09))},
 };
 
 /* ---------- サイズ ---------- */
@@ -1545,7 +1566,7 @@ function spawn(){
   const a={slot,bx,by,x:bx,y:by,kind,age:0,A,ticked:false,life:kind==='scar'?2.8:A+post,
     worry:kind!=='scar'&&c.worry.includes(slot.t),hp:kind==='normal'&&c.boss==='hard'?2:1,
     move:kind!=='scar'&&(c.boss==='move'||cd.wig>0),amp:c.boss==='move'?1:cd.wig/24,ph:Math.random()*6};
-  if(a.kind==='scar'&&!scarSeen&&!S.banner){scarSeen=true;try{localStorage.setItem('tsubo-scar1','1')}catch(e){}S.banner={text:'古傷 出現!!',sub:'紫の×は押すな！ 押すとハートが減る',t:2,bad:true};sensei('scar');}
+  if(a.kind==='scar'&&!scarSeen&&!S.banner){scarSeen=true;try{localStorage.setItem('tsubo-scar1','1')}catch(e){}S.banner={text:'古傷 出現!!',sub:'紫の×は押すな！ 押すとハートが減る',t:2,bad:true};sfx.warn();sensei('scar');}
   if(kind==='mash'){a.A=0;a.life=2.5*Math.max(1,DIFF[S.diff].aMul*.9);a.n=Math.max(5,Math.min(9,Math.round(5*cd.tough+(L>=6?1:0))));a.got=0;a.move=false;a.pop=0;}
   if(S.tut>0){a.kind='normal';a.A=2.0;a.life=2.7;a.hp=1;a.move=false;}
   S.active.push(a);
@@ -1929,7 +1950,9 @@ const monthKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 (async()=>{
   try{
     let db=window.claude&&window.claude.use?await window.claude.use('db'):null,u=null;
-    if(db){u=await window.claude.use('user');canWrite=u?await u.can('data.write'):null;}else{db=localDB();rankLocal=true;canWrite=true;}
+    if(db){u=await window.claude.use('user');canWrite=u?await u.can('data.write'):null;}
+    else{for(let i=0;i<25&&!window.FBDB;i++)await new Promise(r=>setTimeout(r,200));
+      if(window.FBDB){db=window.FBDB;canWrite=true;}else{db=localDB();rankLocal=true;canWrite=true;}}
     RDB=db;
     db.collection('scores').orderBy('score','desc').limit(500).onSnapshot(snap=>{
       rankDocs=snap.docs.map(d=>{const v=d.data()||{};return{id:d.id,diff:v.diff,ura:v.mode==='ura',geki:v.mode==='geki',name:String(v.name||'').slice(0,10),score:+v.score||0,sensei:v.sensei,cured:+v.cured||0,month:v.month}});
