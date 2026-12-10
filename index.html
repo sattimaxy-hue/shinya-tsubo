@@ -467,7 +467,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="bestTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v1.7　presented by GAME SALOON</div>
+        <div class="credit">v1.8　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -516,7 +516,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v1.7　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v1.8　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -835,7 +835,7 @@ function noise(d,v,fq,q){if(!soundOn||!ac||VOL.se<=0)return;v*=VOL.se*1.25;
   const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;n.buffer=noiseBuf;f.type='bandpass';f.frequency.value=fq;f.Q.value=q||1;
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(f).connect(g).connect(ac.destination);n.start(t);n.stop(t+d+.02)}
 document.querySelector('.stage').addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('pointerdown',e=>{audioUnlock();const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled&&b.id!=='spBtn')sfx.ui()},true);
+document.addEventListener('pointerdown',e=>{audioUnlock();if(phase==='title'||phase==='stagesel')bgmTitle();const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled&&b.id!=='spBtn')sfx.ui()},true);
 let vibOn=true;try{vibOn=localStorage.getItem('tsubo-vib')!=='0'}catch(e){}
 function buzz(p){if(vibOn&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
 function bell(f,d,v,delay){ // 倍音つきベル（澄んだチーン）
@@ -2123,8 +2123,9 @@ function bgmTick(){if(!BGM.on||!ac)return;const fever=S&&S.combo>=10,st=60/(feve
     if(fever){if(pos===8)ching(t,.014,true);if(pos===4||pos===12)ching(t,.012,false);if(pos===0||pos===6||pos===10)thon(t,.10);
       if(pos%2===1)ranat(mf(pn((q*3)%8+5)),t,.025);}
     BGM.next+=st;BGM.step++;}}
-function bgmStart(kind){if(!ac||!soundOn||BGM.on)return;BGM.on=true;const nk=kind||bgmKind();if(nk!==BGM.kind){BGM.kind=nk;BGM.step=0}BGM.gain=ac.createGain();BGM.gain.gain.setValueAtTime(0,ac.currentTime);BGM.gain.gain.linearRampToValueAtTime(1.15*VOL.bgm*1.25,ac.currentTime+1.5);BGM.gain.connect(ac.destination);
+function bgmStart(kind){if(!ac||!soundOn)return;const nk=kind||bgmKind();if(BGM.on){if(nk!==BGM.kind){BGM.kind=nk;BGM.step=0;BGM.next=ac.currentTime+.06}return}BGM.on=true;if(nk!==BGM.kind){BGM.kind=nk;BGM.step=0}BGM.gain=ac.createGain();BGM.gain.gain.setValueAtTime(0,ac.currentTime);BGM.gain.gain.linearRampToValueAtTime(1.15*VOL.bgm*1.25,ac.currentTime+1.5);BGM.gain.connect(ac.destination);
   BGM.next=ac.currentTime+.06;BGM.timer=setInterval(bgmTick,40);}
+function bgmTitle(){if(!soundOn||!ac)return;BGM.preview=false;const nk=bgmPref==='auto'?'night':bgmPref;if(BGM.on){if(BGM.kind!==nk){BGM.kind=nk;BGM.step=0;BGM.next=ac.currentTime+.06}return}bgmStart(nk)}
 function bgmStop(){if(!BGM.on)return;BGM.on=false;clearInterval(BGM.timer);const g=BGM.gain;try{g.gain.cancelScheduledValues(ac.currentTime);g.gain.setValueAtTime(g.gain.value,ac.currentTime);g.gain.linearRampToValueAtTime(0,ac.currentTime+.3);setTimeout(()=>g.disconnect(),450)}catch(e){}}
 
 /* ---------- 一時停止 ---------- */
@@ -2275,7 +2276,7 @@ function stageOpen(list,i,p){const c=list[i];if(c.guest==='gemu')return gemuUnlo
 function openStage(){
   if(phase==='play'||phase==='pause'||phase==='count')return;
   try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
-  bgmStop();S=null;phase='stagesel';lastHud='';
+  S=null;phase='stagesel';lastHud='';bgmTitle();
   ['ovTitle','ovHow','ovResult','ovRank','ovSRes','ovPause'].forEach(i=>$(i).hidden=true);$('ovStage').hidden=false;
   const list=stageList(modeKey),p=loadProg(),max=list.length*3;
   $('stTitle').textContent='お客さんを選ぶ（'+({normal:'通常',ura:'裏モード',geki:'激裏モード'}[modeKey])+'・'+DIFF[diffKey].lbl+'）';
@@ -2387,10 +2388,10 @@ $('btnReset').onclick=()=>{if(!resetArm){resetArm=true;$('btnReset').textContent
 $('btnResTitle').onclick=()=>toTitle();$('btnTDex').onclick=openDex;$('btnDexClose').onclick=()=>{$('ovDex').hidden=true};
 function renderVib(){const b=$('vibBtn');b.setAttribute('aria-pressed',vibOn?'true':'false');b.textContent=vibOn?'ON':'OFF'}
 if(navigator.vibrate){$('vibRow').hidden=false;renderVib();$('vibBtn').onclick=()=>{vibOn=!vibOn;try{localStorage.setItem('tsubo-vib',vibOn?'1':'0')}catch(e){}renderVib();buzz(20)}}
-let bgmPrevTm=0;function stopPreview(){clearTimeout(bgmPrevTm);if(!S&&BGM.on)bgmStop()}
+let bgmPrevTm=0;function stopPreview(){clearTimeout(bgmPrevTm);if(!S&&BGM.on&&BGM.preview){bgmStop();BGM.preview=false;if(phase==='title'||phase==='stagesel')setTimeout(bgmTitle,400)}}
 function renderBgmSel(){document.querySelectorAll('.bgmsel button').forEach(b=>b.setAttribute('aria-checked',b.dataset.b===bgmPref?'true':'false'))}
 renderBgmSel();document.querySelectorAll('.bgmsel button').forEach(b=>b.onclick=()=>{bgmPref=b.dataset.b;try{localStorage.setItem('tsubo-bgm',bgmPref)}catch(e){}renderBgmSel();
-  if(!S&&soundOn&&ac){bgmStop();setTimeout(()=>{bgmStart(bgmPref==='auto'?'night':bgmPref);clearTimeout(bgmPrevTm);bgmPrevTm=setTimeout(stopPreview,9000)},350)}});
+  if(!S&&soundOn&&ac){bgmStop();setTimeout(()=>{BGM.preview=true;bgmStart(bgmPref==='auto'?'night':bgmPref);clearTimeout(bgmPrevTm);bgmPrevTm=setTimeout(stopPreview,9000)},350)}});
 $('btnTSet').onclick=openSet;$('btnSetClose').onclick=()=>{$('ovSet').hidden=true;stopPreview()};
 
 /* ---------- 入力 ---------- */
@@ -2406,7 +2407,7 @@ function start(){
   $('ovTitle').hidden=true;$('ovHow').hidden=true;$('ovResult').hidden=true;$('ovRank').hidden=true;$('ovStage').hidden=true;$('ovSRes').hidden=true;$('entryMsg').textContent='';$('entryBtn').disabled=false;$('shareMsg').textContent='';$('shareBox').hidden=true;
   vStop();sensei('intro');react('hello',600,228,'dark');
 }
-function toTitle(){phase='title';S=null;if(titleOpened){$('tlPress').hidden=true;$('tlMenu').hidden=false}$('ovStage').hidden=true;$('ovSRes').hidden=true;bgmStop();$('ovPause').hidden=true;setTimeout(renderUra,0);lastHud='';$('ovResult').hidden=true;$('ovHow').hidden=true;$('ovRank').hidden=true;$('ovTitle').hidden=false;setBest();say(SN().intro)}
+function toTitle(){phase='title';S=null;if(titleOpened){$('tlPress').hidden=true;$('tlMenu').hidden=false}$('ovStage').hidden=true;$('ovSRes').hidden=true;bgmTitle();$('ovPause').hidden=true;setTimeout(renderUra,0);lastHud='';$('ovResult').hidden=true;$('ovHow').hidden=true;$('ovRank').hidden=true;$('ovTitle').hidden=false;setBest();say(SN().intro)}
 function setBest(){
   const nx=GUESTS.find(g=>g.key!=='gemu'&&!guestUnlocked(g));
   $('bestTxt').textContent=(best?'ベストスコア '+best.toLocaleString()+' 点　':'')+(nx?'あと'+(nx.need-best).toLocaleString()+'点で ？？？ が来店':'スペシャルゲスト全員解放済み');
@@ -2418,7 +2419,7 @@ function closeHow(){$('ovHow').hidden=true;if(howFrom==='over'){phase='over';$('
 $('btnStart').onclick=openStage;$('cStart').onclick=()=>{if(phase==='play'||phase==='pause'||phase==='count')return;openStage()};$('btnAgain').onclick=start;
 $('cHow').onclick=openHow;$('cRank').onclick=openRank;$('btnRankRes').onclick=openRank;$('btnRankClose').onclick=closeRank;$('spBtn').onclick=activateSpecial;$('btnHowClose').onclick=closeHow;
 const SNDLBL=['音：OFF','効果音のみ','ボイス付き'];
-function setSound(m){soundMode=m;soundOn=m>0;if(m<2)vStop();if(!soundOn)bgmStop();else if(phase==='play')bgmStart();$('sndLbl').textContent=SNDLBL[m];try{localStorage.setItem('tsubo-sound',m)}catch(e){}}
+function setSound(m){soundMode=m;soundOn=m>0;if(m<2)vStop();if(!soundOn)bgmStop();else if(phase==='play')bgmStart();else if(phase==='title'||phase==='stagesel')bgmTitle();$('sndLbl').textContent=SNDLBL[m];try{localStorage.setItem('tsubo-sound',m)}catch(e){}}
 $('cSound').onclick=()=>setSound((soundMode+2)%3);setSound(soundMode);
 document.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{setSensei(b.dataset.s);vStop();sensei('intro')});
 $('cQuit').onclick=()=>{vStop();if(phase==='play'||phase==='pause')endGame('施術を中断した');else if(phase==='sres')openStage();else toTitle()};
