@@ -3,6 +3,9 @@
 <meta name="description" content="背中のツボを狙って押す、深夜の整体院リズムシューティング。presented by GAME SALOON">
 <meta property="og:title" content="深夜のツボ押し整体院"><meta property="og:description" content="光ったツボを「今！」で押せ。コンボでFEVER、BOSS客も来店。">
 <meta name="theme-color" content="#141933">
+<meta property="og:type" content="website"><meta property="og:image" content="https://sattimaxy-hue.github.io/shinya-tsubo/img/ogp.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23141933'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%232fe0c6' stroke-width='9'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23ff3d9a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <style>html{color-scheme:dark}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head><body>
 <title>深夜のツボ押し整体院</title>
@@ -464,7 +467,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="bestTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v1.6　presented by GAME SALOON</div>
+        <div class="credit">v1.7　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -513,7 +516,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v1.6　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v1.7　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -831,6 +834,7 @@ function noise(d,v,fq,q){if(!soundOn||!ac||VOL.se<=0)return;v*=VOL.se*1.25;
   nbuf();
   const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;n.buffer=noiseBuf;f.type='bandpass';f.frequency.value=fq;f.Q.value=q||1;
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(f).connect(g).connect(ac.destination);n.start(t);n.stop(t+d+.02)}
+document.querySelector('.stage').addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('pointerdown',e=>{audioUnlock();const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled&&b.id!=='spBtn')sfx.ui()},true);
 let vibOn=true;try{vibOn=localStorage.getItem('tsubo-vib')!=='0'}catch(e){}
 function buzz(p){if(vibOn&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
@@ -1621,7 +1625,8 @@ let toastTm=0;function say(t){$('say').textContent=t;const el=$('toast');if(!el)
    録音ファイルは voice/<ID>.mp3 に置き、voice/manifest.json に ID の配列を書くと自動で使われる。
    無いセリフはブラウザの読み上げ（仮ボイス）でしゃべる。 */
 const VO={files:new Set(),busy:false,prio:0,q:[],audio:null,until:0,ready:false};
-try{fetch('voice/manifest.json').then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a))a.forEach(k=>VO.files.add(k))}).catch(()=>{})}catch(e){}
+try{fetch('voice/manifest.json').then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a))a.forEach(k=>VO.files.add(k));
+  VO.pre=[];['intro','spGo','fever'].forEach(kind=>{const key='sensei_'+senseiKey+'_'+kind;if(VO.files.has(key)){const au=new Audio('voice/'+key+'.mp3?v=2');au.preload='auto';VO.pre.push(au)}})}).catch(()=>{})}catch(e){}
 const VPARAM={cgs:{pitch:1.25,rate:.98},cu:{pitch:.8,rate:1.05},gg:{pitch:1.1,rate:.98},co:{pitch:.35,rate:.9},gm:{pitch:.6,rate:1.08},gf:{pitch:1.3,rate:1.12},cm:{pitch:.85,rate:1.05},cf:{pitch:1.75,rate:1.15}};
 let jaV=null;
 function pickJa(){try{const vs=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));jaV=vs.find(v=>/Kyoko|Haruka|Nanami|Google/.test(v.name))||vs[0]||null}catch(e){}}
