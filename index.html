@@ -464,7 +464,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="bestTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v1.5　presented by GAME SALOON</div>
+        <div class="credit">v1.6　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -513,7 +513,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v1.5　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v1.6　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -1162,7 +1162,7 @@ function shadeBack(cu){
 }
 
 /* ---------- タイミング＆コンボ ---------- */
-const DIFF={easy:{lbl:'かんたん',jw:.16,gw:.32,aMul:1.3,spMul:1.3,time:100,sc:.8},normal:{lbl:'ふつう',jw:.10,gw:.22,aMul:1,spMul:1,time:90,sc:1},hard:{lbl:'むずかしい',jw:.07,gw:.15,aMul:.82,spMul:.8,time:80,sc:1.3}};
+const DIFF={easy:{lbl:'かんたん',jw:.16,gw:.32,aMul:1.3,spMul:1.3,time:100,sc:.8},normal:{lbl:'ふつう',jw:.11,gw:.22,aMul:1,spMul:1,time:90,sc:1},hard:{lbl:'むずかしい',jw:.08,gw:.17,aMul:.82,spMul:.8,time:80,sc:1.3}};
 let diffKey='normal';try{const v=localStorage.getItem('tsubo-diff');if(DIFF[v])diffKey=v}catch(e){}
 let JW=DIFF[diffKey].jw;   // 「今！」(PERFECT)の幅 ±秒
 let GW=DIFF[diffKey].gw;   // GREATの幅 ±秒
@@ -1572,10 +1572,10 @@ function spawn(){
   const wf=free.filter(sl=>c.worry.includes(sl.t));
   const pool=wf.length&&Math.random()<.5?wf:free, slot=pool[Math.random()*pool.length|0];
   let kind='normal';
-  const cd=cdiff(c),r=Math.random(), scarP=c.boss==='scars'?.42:(L>=1?.2:0)+cd.scar;
+  const cd=cdiff(c),r=Math.random(), scarP=c.boss==='scars'?.42:(L>=1?Math.min(.24,.12+L*.012):0)+cd.scar;
   if(r<scarP)kind='scar';else if(r>.9)kind='gold';
   else if(L>=1&&!c.boss&&S.tut<=0&&r<scarP+.14&&!S.active.some(x=>x.kind==='mash'))kind='mash';
-  const A=(Math.max(.75,1.5-L*.08)+(c.boss==='move'?.15:0))*DIFF[S.diff].aMul*cd.spd, post=Math.max(.3,.45-L*.015);
+  const A=(Math.max(.78,1.5-L*.065)+(c.boss==='move'?.15:0))*DIFF[S.diff].aMul*cd.spd, post=Math.max(.3,.45-L*.015);
   const ui=useImg(c),bx=ui?slot.pf[ui][0]:slot.x,by=ui?slot.pf[ui][1]:slot.y;
   const a={slot,bx,by,x:bx,y:by,kind,age:0,A,ticked:false,life:kind==='scar'?2.8:A+post,
     worry:kind!=='scar'&&c.worry.includes(slot.t),hp:kind==='normal'&&c.boss==='hard'?2:1,
@@ -1724,14 +1724,14 @@ function hitTsubo(a,bd,x,y,auto,lock){
   if(j==='P'||a.kind==='gold')S.faceFlash={mood:'happy',t:.5};
   showTsubo(a.slot.t,a.worry?'★悩みにズバリ！':'命中中！');if(j!=='B'&&!auto)S.tags.push({x:a.x,y:a.y+46,txt:TSUBO[a.slot.t].name+'（'+TSUBO[a.slot.t].yomi+'）',t:1});
   {const nm=TSUBO[a.slot.t].name,first=!(DEX[nm]>0);DEX[nm]=(DEX[nm]||0)+1;DEX_DIRTY=true;if(first){S.texts.push({x:400,y:152,txt:'図鑑に登録：'+nm,col:'#ffe066',size:22,t:1.4,T0:1.4});}}
-  S.kori=Math.max(0,S.kori-dk/(1+S.level*.12));
+  S.kori=Math.max(0,S.kori-dk/(1+S.level*.09));
   if(S.sp>=100&&!S.spAnnounced){S.spAnnounced=true;sfx.ready();sensei('spReady');}
   if(S.tut>0)tutStep();
   if(S.kori<=0)clearCustomer();
 }
 function starsNow(){const tot=S.cHits+S.cMiss,pr=tot?S.cPerf/tot:0;return pr>=.55&&S.cMiss<=1?3:pr>=.3&&S.cMiss<=3?2:1}
 function mashHit(a,x,y,full){
-  const c=cust(),cd=cdiff(c),m=tier(S.combo).m,lv=1+S.level*.12;
+  const c=cust(),cd=cdiff(c),m=tier(S.combo).m,lv=1+S.level*.09;
   if(full)a.got=a.n;else a.got++;
   a.pop=1;S.press={x,y,t:.25};S.bump=.6;buzz(6);
   if(!full){tone(480+a.got*60,.05,'square',.07);burst(a.x,a.y,'#ff9a4d',6);
@@ -1753,7 +1753,7 @@ function mashHit(a,x,y,full){
   if(S.kori<=0)clearCustomer();
 }
 function clearCustomer(){
-  const boss=!!cust().boss, bonus=S.play==='stage'?0:boss?6:Math.max(3,8-S.level);
+  const boss=!!cust().boss, bonus=S.play==='stage'?0:boss?6:Math.max(4,9-S.level);
   S.cured++;S.level++;S.active=[];S.time=Math.min(S.time+bonus,S.maxTime);S.clearT=boss?2.2:1.6;
   const cst=cdiff(cust()).st,add=Math.round((boss?1500+S.level*100:300+S.level*50)*(.8+cst*.1));S.score+=add;sfx.clear();
   const gst=cust().guest;
@@ -1822,7 +1822,7 @@ function update(dt,t){
   if(S.time<=0){S.time=0;endGame('TIME UP');return}
   S.spawnT-=dt;
   const maxA=S.tut>0?1:Math.min(2+S.level,5)+(sp&&sp.kind==='m'?2:0);
-  if(S.spawnT<=0){if(S.active.filter(a=>a.kind!=='scar').length<maxA)spawn();S.spawnT=Math.max(.38,1.15-S.level*.11)*DIFF[S.diff].spMul*(0.7+Math.random()*.6)*(sp&&sp.kind==='m'?.4:1)}
+  if(S.spawnT<=0){if(S.active.filter(a=>a.kind!=='scar').length<maxA)spawn();S.spawnT=Math.max(.40,1.15-S.level*.09)*DIFF[S.diff].spMul*(0.7+Math.random()*.6)*(sp&&sp.kind==='m'?.4:1)}
   for(let i=S.active.length-1;i>=0;i--){const a=S.active[i];if(!a)continue;a.age+=dt;if(a.fl>0)a.fl-=dt;if(a.pop>0)a.pop=Math.max(0,a.pop-dt*6);
     if(a.move){const m=a.amp||1;a.x=a.bx+Math.sin(a.age*2.6+a.ph)*24*m;a.y=a.by+Math.cos(a.age*2.1+a.ph)*13*m;}
     if(sp&&sp.kind==='m'&&a.kind!=='scar'&&a.age>=a.A-.02){hitTsubo(a,0,a.x,a.y,true);if(S.clearT>0||phase!=='play')break;continue;}
