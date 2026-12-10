@@ -464,7 +464,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="bestTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v1.4　presented by GAME SALOON</div>
+        <div class="credit">v1.5　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -513,7 +513,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v1.4　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v1.5　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -839,17 +839,23 @@ function bell(f,d,v,delay){ // 倍音つきベル（澄んだチーン）
   if(delay)setTimeout(go,delay*1000);else go()}
 function thump(v){tone(130,.13,'sine',v||.3,46);noise(.05,.16,900,.8)} // 体を押すドスッ
 function drop(f1,f2,d,v){tone(f1,d,'sine',v,f2);noise(d*.55,v*.45,320,.7)} // 打撃の沈み音（太鼓・衝撃）
+function hit(w){ // 格ゲー風ヒット：スナップ＋胴鳴り＋(重量級は)サブ。毎回わずかに音程を揺らす
+  const r=.94+Math.random()*.12;
+  noise(.02,.16*w+ .05,3600,0.8); // バシッという立ち上がり
+  tone((165+85*w)*r,.07+.06*w,'sine',.2+.17*w,44*r); // 胴の沈み
+  if(w>.6)tone(72*r,.13,'sine',.16,36); // 重い一発のサブ
+  if(w>.85)noise(.05,.07,900,.7)}
 function sweepN(d,f1,f2,v){if(!soundOn||!ac||VOL.se<=0)return;v*=VOL.se*1.25;nbuf();
   const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;n.buffer=noiseBuf;n.loop=true;f.type='bandpass';f.Q.value=1.1;
   f.frequency.setValueAtTime(f1,t);f.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.7);g.gain.exponentialRampToValueAtTime(.001,t+d);
   n.connect(f).connect(g).connect(ac.destination);n.start(t);n.stop(t+d+.02)} // 風切りスイープ
 const sfx={
-  press(){thump(.32);noise(.04,.14,2600,.9)},
+  press(){hit(.45)},
   ui(){drop(340,180,.05,.09);noise(.02,.035,1900,1)},
-  perfect(){buzz(14);const k=1+Math.min(S?S.combo:0,30)*.02;bell(880*k,.22,.13);bell(1318*k,.34,.11,.06);noise(.07,.045,6400,.6)},
-  good(){buzz(8);bell(660,.16,.09);tone(990,.07,'sine',.05)},
-  gold(){buzz([16,40,16]);[880,1108,1318,1760].forEach((f,i)=>bell(f,.3,.11,i*.055));noise(.16,.05,7200,.5)},
+  perfect(){buzz(14);hit(1);const k=1+Math.min(S?S.combo:0,30)*.015;bell(1568*k,.07,.045,.012)},
+  good(){buzz(8);hit(.62)},
+  gold(){buzz([16,40,16]);hit(.85);[1318,1760].forEach((f,i)=>bell(f,.22,.06,.03+i*.05))},
   miss(){buzz(28);tone(220,.16,'triangle',.07,130);noise(.05,.05,500,.8)},
   ouch(){buzz(70);drop(210,56,.3,.17);noise(.12,.08,500,.7)},
   expire(){tone(330,.22,'triangle',.055,190)},
@@ -857,7 +863,7 @@ const sfx={
   milestone(c){const b=c>=30?784:c>=20?659:c>=10?587:523;[1,1.25,1.5,2].forEach((m,i)=>bell(b*m,.22,.1,i*.07))},
   brk(){buzz(40);drop(300,62,.34,.13);noise(.1,.05,480,.8)},
   lock(){bell(1318,.1,.07);bell(1760,.14,.07,.045)},
-  crack(){noise(.03,.2,2400,.7);setTimeout(()=>noise(.04,.16,1500,.8),35);setTimeout(()=>tone(480,.07,'triangle',.06),45)},
+  crack(){hit(.8);noise(.03,.18,2400,.7);setTimeout(()=>noise(.04,.14,1500,.8),35)},
   boss(){[0,1,2].forEach(i=>setTimeout(()=>drop(120-i*10,34,.55,.3),i*230))},
   ready(){[784,988,1175].forEach((f,i)=>bell(f,.16,.09,i*.06))},
   warn(){tone(196,.16,'triangle',.09);setTimeout(()=>tone(185,.24,'triangle',.09),180)},
