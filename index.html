@@ -475,7 +475,7 @@ body.playing .timebox .t{font-size:20px}
             <div class="tl-h">SELECT 整体師</div>
             <div class="pick" role="radiogroup" aria-label="整体師をえらぶ">
           <button type="button" class="pk" role="radio" data-s="m" id="pickM"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcm"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_m.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcm)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゆうじ先生</b><small>筋肉整体師／必殺：ツボ乱れ打ち（全自動PERFECT）</small></span></button>
-          <button type="button" class="pk" role="radio" data-s="f" id="pickF"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcf"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_f.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcf)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゆめ先生</b><small>必殺：タイムストップ（時間停止＋得点2倍）</small></span></button>
+          <button type="button" class="pk" role="radio" data-s="f" id="pickF"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcf"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_f2.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcf)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゆめ先生</b><small>必殺：タイムストップ（時間停止＋得点2倍）</small></span></button>
           <button type="button" class="pk" role="radio" data-s="g" id="pickG" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcg"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_g.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcg)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゲムサルちゃん</b><small>必殺：ダブルロックオン（自動照準）</small></span></button>
         </div>
           </div>
@@ -1652,7 +1652,7 @@ const SENSEI={
     wrong:'そこツボじゃないよ。当たり判定よく見て',scar:'古傷はダメージ判定あるから避けて',gold:'レアツボ。回復アイテムゲット',just:'ジャスト。…ナイス',
     early:'入力早い。輪っか重なるまで待って',late:'入力遅延してる？光った瞬間だよ',clear:'クリア。次のお客さん来るよ',guest:'スペシャルゲスト。…レアキャラだ',spReady:'ゲージたまった。必殺技いけるよ',spGo:'ダブルロックオン、発動',
     boss:'ボス戦。…ちょっと本気出す',bossWin:'ボス撃破。GG',endTop:'GG。…ゲムサルで一緒に遊ぼ',end:'おつかれ。またゲムサルで待ってるね'},
- f:{name:'ゆめ先生',face:`<defs><clipPath id="fcf"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_f.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcf)" preserveAspectRatio="xMidYMid slice"/>`,
+ f:{name:'ゆめ先生',face:`<defs><clipPath id="fcf"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_f2.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcf)" preserveAspectRatio="xMidYMid slice"/>`,
     intro:'光ったツボを狙ってね！重なった瞬間がチャンスよ',fever:'フィーバー突入！その手、止めないで！',godhand:'ゴッドハンド…私の上を行ったわね！',combo:c=>c+'連続！いいリズムよ！',
     wrong:'そこはツボじゃないよ！よく見て！',scar:'古傷はダメ！そっとしてあげて',gold:'金のツボ！体力も回復ね♪',just:'ジャストタイミング！いい感じ！',
     early:'早い早い！輪っかが重なるまで待って',late:'遅いよ〜！光った瞬間を狙って',clear:'スッキリしたね！次のお客さんどうぞ〜',guest:'わっ、スペシャルゲストよ！',spReady:'ゲージMAX！必殺技いっちゃって！',spGo:'アロマ・タイムストップ！',boss:'ボスが来たわよ！気をつけて！',bossWin:'ボス撃破！さすがね！',endTop:'ねえ、うちのお店で働かない？',end:'おつかれさま！また来てね'}};
@@ -1961,7 +1961,7 @@ function loop(now){const pl=phase==='play'||phase==='count'||phase==='pause';if(
 /* ---------- 必殺技 ---------- */
 const SPECIAL={m:{name:'千手観音・ツボ乱れ打ち',dur:5,col:'#ffc93c'},f:{name:'アロマ・タイムストップ',dur:6,col:'#c9a7ff'},g:{name:'ダブルロックオン',dur:6,col:'#3fa9ff'}};
 let faceImg=new Image();
-function buildFaceImg(){faceImg=new Image();faceImg.src='img/sensei_'+senseiKey+'.webp'}
+function buildFaceImg(){faceImg=new Image();faceImg.src={m:'img/sensei_m.webp',f:'img/sensei_f2.webp',g:'img/sensei_g.webp'}[senseiKey]}
 function activateSpecial(){
   if(phase!=='play'||!S||S.sp<100||S.special||S.clearT>0)return;
   const k=senseiKey,def=SPECIAL[k];
