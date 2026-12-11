@@ -476,7 +476,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="dailyTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v2.0　presented by GAME SALOON</div>
+        <div class="credit">v2.1　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -533,7 +533,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v2.0　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v2.1　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -582,8 +582,8 @@ body.playing .timebox .t{font-size:20px}
           <div class="erow"><input id="nameIn" maxlength="10" placeholder="なまえ（10文字まで）" autocomplete="off"><button type="submit" id="entryBtn">登録</button></div>
         </form>
         <div class="best" id="entryMsg"></div>
-        <div class="rbtns"><button class="big" id="btnAgain" type="button">▶ もう一回</button><button class="big sub" id="btnRankRes" type="button">ランキング</button><button class="big sub" id="btnShare" type="button">結果をコピー</button><button class="big sub" id="btnResTitle" type="button">タイトルへ</button></div>
-        <div class="best" id="shareMsg"></div><textarea id="shareBox" class="sharebox" rows="5" readonly hidden></textarea>
+        <div class="rbtns"><button class="big" id="btnAgain" type="button">▶ もう一回</button><button class="big sub" id="btnRankRes" type="button">ランキング</button><button class="big sub" id="btnShare" type="button">結果をコピー</button><button class="big sub" id="btnCard" type="button">結果カード画像</button><button class="big sub" id="btnResTitle" type="button">タイトルへ</button></div>
+        <div class="best" id="shareMsg"></div><textarea id="shareBox" class="sharebox" rows="5" readonly hidden></textarea><div id="cardWrap" hidden><img id="cardImg" alt="結果カード" style="width:100%;border-radius:12px;border:2px solid var(--line)"><div class="best">画像を長押し（右クリック）で保存できます。そのままSNSに貼ってね</div></div>
         </div>
       </div>
     </div>
@@ -2273,6 +2273,33 @@ $('diffBtn').onclick=()=>{const k=['easy','normal','hard'];diffKey=k[(k.indexOf(
   $('loadTxt').textContent=done<ids.length?'イラスト読み込み中… '+Math.round(done/ids.length*100)+'%':'';if(done<ids.length)setTimeout(loadWatch,250)})();
 const GAME_URL=/claude\.ai|claudeusercontent|claude\.site/.test(location.hostname)||location.protocol==='file:'?'https://claude.ai/artifact/TbVtpet3mmJMWMUMV3sFoy':location.origin+location.pathname;
 function shareText(){const r=S.runRank||{};return `【深夜のツボ押し整体院】\n${DIFF[S.diff].lbl}モードで ${S.score.toLocaleString()}点！\n称号「${r.rank||''}」／施術 ${S.cured}人／最大 ${S.maxCombo}コンボ\n先生：${SN().name}\n${GAME_URL}`}
+
+/* ---------- 結果カード画像 ---------- */
+function makeCard(){
+  const cv=document.createElement('canvas');cv.width=1200;cv.height=630;const x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,630);g.addColorStop(0,'#171c3d');g.addColorStop(1,'#232a5e');x.fillStyle=g;x.fillRect(0,0,1200,630);
+  x.strokeStyle='rgba(255,201,60,.5)';x.lineWidth=3;x.strokeRect(14,14,1172,602);
+  const ring=(cx,cy)=>{x.beginPath();x.arc(cx,cy,44,0,7);x.strokeStyle='#2fe0c6';x.lineWidth=8;x.stroke();x.beginPath();x.arc(cx,cy,26,0,7);x.strokeStyle='#fff';x.lineWidth=5;x.stroke();x.beginPath();x.arc(cx,cy,11,0,7);x.fillStyle='#ff3d9a';x.fill()};
+  ring(92,92);
+  const F=(s)=>'"DotGothic16","Hiragino Maru Gothic ProN",sans-serif';
+  x.fillStyle='#fff';x.font='700 64px '+F();x.fillText('深夜のツボ押し整体院',170,118);
+  x.fillStyle='#ffc93c';x.font='700 44px '+F();x.fillText('称号「'+$('resRank').textContent+'」',64,226);
+  x.fillStyle='#fff';x.font='700 120px '+F();x.fillText(S.score.toLocaleString(),64,368);
+  x.fillStyle='#d6dbee';x.font='700 40px '+F();x.fillText('点',64+S.score.toLocaleString().length*72+8,368);
+  x.font='400 38px '+F();x.fillStyle='#d6dbee';
+  x.fillText('施術 '+S.cured+'人　最大 '+S.maxCombo+'コンボ　PERFECT '+S.perfect+'回',64,452);
+  x.fillText('先生：'+SN().name+'　難易度：'+DIFF[S.diff].lbl+(S.mode==='ura'?'　裏モード':S.mode==='geki'?'　激裏モード':''),64,512);
+  x.fillStyle='#9aa0c8';x.font='400 30px '+F();
+  x.fillText(jstDate()+'　https://sattimaxy-hue.github.io/shinya-tsubo/',64,576);
+  x.fillStyle='#ff3d9a';x.font='700 34px '+F();x.fillText('presented by GAME SALOON',806,576);
+  return cv;
+}
+$('btnCard').onclick=()=>{try{
+  const cv=makeCard();const url=cv.toDataURL('image/png');
+  $('cardImg').src=url;$('cardWrap').hidden=false;$('shareMsg').textContent='結果カードを作りました！';
+  if(navigator.canShare){cv.toBlob(async b=>{if(!b)return;const f=new File([b],'tsubo-result.png',{type:'image/png'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'深夜のツボ押し整体院'})}catch(e){}}},'image/png')}
+  $('cardWrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+}catch(e){$('shareMsg').textContent='画像を作れませんでした'}};
 $('btnShare').onclick=async()=>{const txt=shareText();try{await navigator.clipboard.writeText(txt);$('shareMsg').textContent='コピーしました！LINEやSNSに貼ってね';$('shareBox').hidden=true}
   catch(e){$('shareBox').hidden=false;$('shareBox').value=txt;$('shareBox').focus();$('shareBox').select();$('shareMsg').textContent='自動でコピーできませんでした。下の文字を選んでコピーしてね'}};
 
