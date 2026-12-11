@@ -13,7 +13,7 @@
 .achrow.on{opacity:1;border-color:#ffc93c;background:rgba(255,201,60,.08)}
 .achrow .an{font-weight:700;white-space:nowrap}.achrow .ad{color:var(--muted);font-size:12px;text-align:right}
 #dailyTxt{color:#ffe066}
-/* --- v2.3 グラフィックポリッシュ --- */
+/* --- v2.4 グラフィックポリッシュ --- */
 .stage{box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(255,61,154,.12)}
 .overlay{background:radial-gradient(120% 90% at 50% 0%,rgba(58,38,110,.5),rgba(14,18,40,.78));backdrop-filter:blur(3px) saturate(1.15)}
 .big{background:linear-gradient(180deg,#ff5da2,#e8357e);box-shadow:0 5px 0 #a3125c,0 10px 22px rgba(232,53,126,.35);transition:transform .08s,box-shadow .08s,filter .15s}
@@ -474,9 +474,9 @@ body.playing .timebox .t{font-size:20px}
           <div class="tl-col">
             <div class="tl-h">SELECT 整体師</div>
             <div class="pick" role="radiogroup" aria-label="整体師をえらぶ">
-          <button type="button" class="pk" role="radio" data-s="m" id="pickM"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcm"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_m.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcm)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゆうじ先生</b><small>筋肉整体師／必殺：ツボ乱れ打ち（全自動PERFECT）</small></span></button>
+          <button type="button" class="pk" role="radio" data-s="m" id="pickM"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcm"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_m.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcm)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゆうじ先生</b><small>筋肉整体師／必殺：ツボ乱れ打ち（全自動PERFECT・得点6割）</small></span></button>
           <button type="button" class="pk" role="radio" data-s="f" id="pickF"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcf"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_f2.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcf)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゆめ先生</b><small>必殺：タイムストップ（時間停止＋得点2倍）</small></span></button>
-          <button type="button" class="pk" role="radio" data-s="g" id="pickG" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcg"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_g.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcg)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゲムサルちゃん</b><small>必殺：ダブルロックオン（自動照準）</small></span></button>
+          <button type="button" class="pk" role="radio" data-s="g" id="pickG" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcg"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_g.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcg)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゲムサルちゃん</b><small>必殺：トリプルロックオン（近い3つを同時PERFECT）</small></span></button>
         </div>
           </div>
           <div class="tl-col">
@@ -498,7 +498,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="dailyTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v2.3　presented by GAME SALOON</div>
+        <div class="credit">v2.4　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -522,7 +522,7 @@ body.playing .timebox .t{font-size:20px}
           <p><b>エンドレス</b>（ランキング用）：お客さんの<b>コリゲージ</b>を0にしたら施術完了。残り時間が増えて次のお客さんへ（ボーナスは＋8秒から少しずつ減る）。お客さんが進むほどツボが速く、コリが頑固になるぞ。</p>
           <p><span class="k" style="background:#2fe0c6"></span><b>お悩みツボ（★）</b>：お客さんごとに悩みがあって、それに効くツボは水色に光る。押すと得点2倍、コリも大きく減る。</p>
           <p><b>BOSS</b>：お客さん3人ごとに来店。固いツボ（2回押し）、逃げるツボ、古傷だらけの3タイプ。倒すと大量ボーナス。</p>
-          <p><b>必殺技</b>：PERFECTでゲージが溜まる。満タンで左下のボタンかSpaceキー。ゆうじ先生は5秒間すべて自動でPERFECT、ゆめ先生は6秒間時間が止まって全部PERFECT・得点2倍。……ほかにも隠れた整体師がいるらしい。</p>
+          <p><b>必殺技</b>：PERFECTでゲージが溜まる。満タンで左下のボタンかSpaceキー。ゆうじ先生は5秒間すべて自動でPERFECT、ゆめ先生は6秒間時間が止まって判定が超拡大・得点2倍。……ほかにも隠れた整体師がいるらしい。</p>
           <p>タイムアップかハートが全部なくなったら終了。スコアはランキングに登録できる。真ん中に当てるとさらに点が1.2倍。</p>
         </div>
         <button class="big" id="btnHowClose" type="button">とじる</button>
@@ -555,7 +555,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v2.3　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v2.4　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -1473,7 +1473,7 @@ function drawTsubo(a,t){
     ctx.restore();return;
   }
   ctx.restore();
-  const d=age-a.A, just=Math.abs(d)<=JW, late=d>JW;
+  const jwF=JW*(S&&S.special&&S.special.kind==='f'?3:1), d=age-a.A, just=Math.abs(d)<=jwF, late=d>jwF;
   const col=a.kind==='gold'?'#ffc93c':a.worry?'#2fe0c6':'#ff3d9a';
   // 遅れ：しぼんで灰色に
   const lateK=late?Math.min(1,(d-JW)/(a.life-a.A-JW)):0;
@@ -1482,7 +1482,7 @@ function drawTsubo(a,t){
   // 近づくほど強まるオーラ
   const near=Math.min(1,Math.max(0,age/a.A));
   if(just){
-    const fl=1-Math.abs(d)/JW;
+    const fl=1-Math.abs(d)/jwF;
     const g2=ctx.createRadialGradient(0,0,4,0,0,70);g2.addColorStop(0,`rgba(255,255,255,${.55*fl+.25})`);g2.addColorStop(.45,a.kind==='gold'?'rgba(255,201,60,.55)':'rgba(255,61,154,.5)');g2.addColorStop(1,'rgba(255,61,154,0)');
     ctx.globalCompositeOperation='lighter';ctx.fillStyle=g2;ctx.beginPath();ctx.arc(0,0,70,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';
   }
@@ -1650,7 +1650,7 @@ const SENSEI={
  g:{name:'ゲムサルちゃん',face:`<defs><clipPath id="fcg"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_g.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcg)" preserveAspectRatio="xMidYMid slice"/>`,
     intro:'ツボ、狙って押すだけ。かんたんでしょ',fever:'フィーバー。…ちょっとテンション上がってきた',godhand:'え、ゴッドハンド。ガチ勢じゃん',combo:c=>c+'コンボ。いい感じにつながってる',
     wrong:'そこツボじゃないよ。当たり判定よく見て',scar:'古傷はダメージ判定あるから避けて',gold:'レアツボ。回復アイテムゲット',just:'ジャスト。…ナイス',
-    early:'入力早い。輪っか重なるまで待って',late:'入力遅延してる？光った瞬間だよ',clear:'クリア。次のお客さん来るよ',guest:'スペシャルゲスト。…レアキャラだ',spReady:'ゲージたまった。必殺技いけるよ',spGo:'ダブルロックオン、発動',
+    early:'入力早い。輪っか重なるまで待って',late:'入力遅延してる？光った瞬間だよ',clear:'クリア。次のお客さん来るよ',guest:'スペシャルゲスト。…レアキャラだ',spReady:'ゲージたまった。必殺技いけるよ',spGo:'トリプルロックオン、発動！',
     boss:'ボス戦。…ちょっと本気出す',bossWin:'ボス撃破。GG',endTop:'GG。…ゲムサルで一緒に遊ぼ',end:'おつかれ。またゲムサルで待ってるね'},
  f:{name:'ゆめ先生',face:`<defs><clipPath id="fcf"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_f2.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcf)" preserveAspectRatio="xMidYMid slice"/>`,
     intro:'光ったツボを狙ってね！重なった瞬間がチャンスよ',fever:'フィーバー突入！その手、止めないで！',godhand:'ゴッドハンド…私の上を行ったわね！',combo:c=>c+'連続！いいリズムよ！',
@@ -1670,7 +1670,7 @@ let toastTm=0;function say(t){$('say').textContent=t;const el=$('toast');if(!el)
    無いセリフはブラウザの読み上げ（仮ボイス）でしゃべる。 */
 const VO={files:new Set(),busy:false,prio:0,q:[],audio:null,until:0,ready:false};
 try{fetch('voice/manifest.json').then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a))a.forEach(k=>VO.files.add(k));
-  VO.pre=[];['intro','spGo','fever'].forEach(kind=>{const key='sensei_'+senseiKey+'_'+kind;if(VO.files.has(key)){const au=new Audio('voice/'+key+'.mp3?v=2');au.preload='auto';VO.pre.push(au)}})}).catch(()=>{})}catch(e){}
+  VO.pre=[];['intro','spGo','fever'].forEach(kind=>{const key='sensei_'+senseiKey+'_'+kind;if(VO.files.has(key)){const au=new Audio('voice/'+key+'.mp3?v=3');au.preload='auto';VO.pre.push(au)}})}).catch(()=>{})}catch(e){}
 const VPARAM={cgs:{pitch:1.25,rate:.98},cu:{pitch:.8,rate:1.05},gg:{pitch:1.1,rate:.98},co:{pitch:.35,rate:.9},gm:{pitch:.6,rate:1.08},gf:{pitch:1.3,rate:1.12},cm:{pitch:.85,rate:1.05},cf:{pitch:1.75,rate:1.15}};
 let jaV=null;
 function pickJa(){try{const vs=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));jaV=vs.find(v=>/Kyoko|Haruka|Nanami|Google/.test(v.name))||vs[0]||null}catch(e){}}
@@ -1680,7 +1680,7 @@ function vStop(){VO.q=[];VO.busy=false;try{if(VO.audio){VO.audio.onended=null;VO
 function vPlay(it){
   VO.busy=true;VO.prio=it.prio;const done=()=>{VO.busy=false;VO.prio=0;const n=VO.q.shift();if(n)vPlay(n)};
   VO.until=performance.now()+Math.max(900,it.text.length*160);
-  if(VO.files.has(it.key)){VO.audio=new Audio('voice/'+it.key+'.mp3?v=2');VO.audio.volume=Math.min(1,VOL.vox*1.25);VO.audio.onended=done;VO.audio.onerror=done;VO.audio.play().catch(done);return}
+  if(VO.files.has(it.key)){VO.audio=new Audio('voice/'+it.key+'.mp3?v=3');VO.audio.volume=Math.min(1,VOL.vox*1.25);VO.audio.onended=done;VO.audio.onerror=done;VO.audio.play().catch(done);return}
   try{const u=new SpeechSynthesisUtterance(vClean(it.text));u.lang='ja-JP';if(jaV)u.voice=jaV;const pr=VPARAM[it.who];u.pitch=pr.pitch;u.rate=pr.rate;u.volume=Math.min(1,.95*VOL.vox*1.25);
     u.onend=done;u.onerror=done;speechSynthesis.speak(u);}catch(e){done()}
 }
@@ -1713,8 +1713,8 @@ function shoot(x,y){
   S.ripples.push({x,y,t:.3});
   // ゲムサルちゃん：ダブルロックオン（近いツボ2つに自動照準）
   if(S.special&&S.special.kind==='g'){
-    const tg=S.active.filter(a=>a.kind!=='scar').sort((p,q)=>Math.hypot(p.x-x,p.y-y)-Math.hypot(q.x-x,q.y-y)).slice(0,2);
-    if(tg.length){sfx.lock();tg.forEach((a,k)=>{if(S.clearT>0||phase!=='play'||!S.active.includes(a))return;S.locks.push({x0:x,y0:y,x:a.x,y:a.y,t:.3,col:k?'#3fa9ff':'#ff4f8a'});hitTsubo(a,0,a.x,a.y,false,true)});return}
+    const tg=S.active.filter(a=>a.kind!=='scar').sort((p,q)=>Math.hypot(p.x-x,p.y-y)-Math.hypot(q.x-x,q.y-y)).slice(0,3);
+    if(tg.length){sfx.lock();tg.forEach((a,k)=>{if(S.clearT>0||phase!=='play'||!S.active.includes(a))return;S.locks.push({x0:x,y0:y,x:a.x,y:a.y,t:.3,col:['#ff4f8a','#3fa9ff','#ffc93c'][k]||'#fff'});hitTsubo(a,0,a.x,a.y,false,true)});return}
   }
   if(!bestA){
     if(hitCtx.isPointInPath(useImg(cust())?torsoImg:bodyPath(cust()),x,y)){
@@ -1735,10 +1735,10 @@ function hitTsubo(a,bd,x,y,auto,lock){
   }
   if(a.kind==='mash'){mashHit(a,x,y,auto||lock);return}
   const d=a.age-a.A, ad=Math.abs(d), center=auto||bd<10;
-  let j=ad<=JW?'P':ad<=GW?'G':'B';
+  const jw=JW*(sp&&sp.kind==='f'?3:1), gw2=GW*(sp&&sp.kind==='f'?2:1);
+  let j=ad<=jw?'P':ad<=gw2?'G':'B';
   if(a.kind==='gold'&&j==='B')j='G';
-  if(auto||(sp&&sp.kind==='f'))j='P';
-  if(lock&&j==='B')j='G';
+  if(auto||lock)j='P';
   const bx=x>400?620:180;
   // 早すぎ：ツボは残るがコンボが切れる（連打でごまかせない）
   if(j==='B'&&d<0){a.fl=.3;S.miss++;S.cMiss++;breakCombo();sfx.miss();buzz(20);floatText(a.x,a.y-34,'早すぎ！','#a9acd6',28);sensei('early');return}
@@ -1754,9 +1754,9 @@ function hitTsubo(a,bd,x,y,auto,lock){
   S.hits++;
   if(j==='B')breakCombo();else addCombo();
   const mult=tier(S.combo).m*(sp&&sp.kind==='f'?2:sp&&sp.kind==='g'?1.5:1)*(a.worry?2:1);
-  let pts=(j==='P'?150:j==='G'?90:30)*(center?1.2:1)*mult, dk=(j==='P'?14:j==='G'?10:5)*(a.worry?1.6:1)*(cust().boss?.65:1)/cdiff(cust()).tough;
+  let pts=(j==='P'?150:j==='G'?90:30)*(center?1.2:1)*mult*(auto?.6:1), dk=(j==='P'?14:j==='G'?10:5)*(a.worry?1.6:1)*(cust().boss?.65:1)/cdiff(cust()).tough;
   if(!sp)S.sp=Math.min(100,S.sp+(j==='P'?10:j==='G'?5:0)+(a.worry?5:0)+(a.kind==='gold'?15:0));
-  if(a.kind==='gold'){S.goldN++;dqHit('gold',1);pts=350*mult;dk=20;S.hearts=Math.min(3,S.hearts+1);sfx.gold();burst(x,y,'#ffc93c',44);S.flash=.25;
+  if(a.kind==='gold'){S.goldN++;dqHit('gold',1);pts=350*mult*(auto?.6:1);dk=20;S.hearts=Math.min(3,S.hearts+1);sfx.gold();burst(x,y,'#ffc93c',44);S.flash=.25;
     floatText(x,y-34,(j==='P'?'PERFECT!! ':'')+'特効ツボ +'+Math.round(pts),'#ffc93c',34);react('gold',bx,214);sensei('gold');}
   else if(j==='P'){S.perfect++;dqHit('perfect',1);sfx.perfect();burst(x,y,a.worry?'#2fe0c6':'#ff3d9a',auto?16:34);burst(x,y,'#ffffff',auto?4:10);S.rings.push({x,y,t:.45,col:'#ffe066'});if(!auto)S.rays.push({x,y,t:.32,rot:Math.random()*6,col:a.worry?'94,242,220':'255,230,120'});
     if(auto){floatText(x,y-30,'乱れ打ち！ +'+Math.round(pts),'#ffe066',26);}
@@ -1959,7 +1959,7 @@ let wasPlaying=false;
 function loop(now){const pl=phase==='play'||phase==='count'||phase==='pause';if(pl!==wasPlaying){wasPlaying=pl;document.body.classList.toggle('playing',pl);if(pl&&innerWidth<=820)setTimeout(()=>document.querySelector('.hud').scrollIntoView({block:'start',behavior:'smooth'}),60)}const dt=Math.min(.05,(now-prev)/1000);prev=now;const t=now/1000;update(dt,t);render(t);hud();requestAnimationFrame(loop)}
 
 /* ---------- 必殺技 ---------- */
-const SPECIAL={m:{name:'千手観音・ツボ乱れ打ち',dur:5,col:'#ffc93c'},f:{name:'アロマ・タイムストップ',dur:6,col:'#c9a7ff'},g:{name:'ダブルロックオン',dur:6,col:'#3fa9ff'}};
+const SPECIAL={m:{name:'千手観音・ツボ乱れ打ち',dur:5,col:'#ffc93c'},f:{name:'アロマ・タイムストップ',dur:6,col:'#c9a7ff'},g:{name:'トリプルロックオン',dur:6,col:'#3fa9ff'}};
 let faceImg=new Image();
 function buildFaceImg(){faceImg=new Image();faceImg.src={m:'img/sensei_m.webp',f:'img/sensei_f2.webp',g:'img/sensei_g.webp'}[senseiKey]}
 function activateSpecial(){
