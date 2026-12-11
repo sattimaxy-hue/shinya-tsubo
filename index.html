@@ -2290,8 +2290,8 @@ function makeCard(){
   x.fillText('施術 '+S.cured+'人　最大 '+S.maxCombo+'コンボ　PERFECT '+S.perfect+'回',64,452);
   x.fillText('先生：'+SN().name+'　難易度：'+DIFF[S.diff].lbl+(S.mode==='ura'?'　裏モード':S.mode==='geki'?'　激裏モード':''),64,512);
   x.fillStyle='#9aa0c8';x.font='400 30px '+F();
-  x.fillText(jstDate()+'　https://sattimaxy-hue.github.io/shinya-tsubo/',64,576);
-  x.fillStyle='#ff3d9a';x.font='700 34px '+F();x.fillText('presented by GAME SALOON',806,576);
+  x.fillText(jstDate()+'　sattimaxy-hue.github.io/shinya-tsubo/',64,576);
+  x.fillStyle='#ff3d9a';x.font='700 30px '+F();x.textAlign='right';x.fillText('presented by GAME SALOON',1136,64);x.textAlign='left';
   return cv;
 }
 $('btnCard').onclick=()=>{try{
