@@ -13,7 +13,7 @@
 .achrow.on{opacity:1;border-color:#ffc93c;background:rgba(255,201,60,.08)}
 .achrow .an{font-weight:700;white-space:nowrap}.achrow .ad{color:var(--muted);font-size:12px;text-align:right}
 #dailyTxt{color:#ffe066}
-/* --- v2.4 グラフィックポリッシュ --- */
+/* --- v2.5 グラフィックポリッシュ --- */
 .stage{box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(255,61,154,.12)}
 .overlay{background:radial-gradient(120% 90% at 50% 0%,rgba(58,38,110,.5),rgba(14,18,40,.78));backdrop-filter:blur(3px) saturate(1.15)}
 .big{background:linear-gradient(180deg,#ff5da2,#e8357e);box-shadow:0 5px 0 #a3125c,0 10px 22px rgba(232,53,126,.35);transition:transform .08s,box-shadow .08s,filter .15s}
@@ -498,7 +498,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="dailyTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v2.4　presented by GAME SALOON</div>
+        <div class="credit">v2.5　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -555,7 +555,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v2.4　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v2.5　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -740,9 +740,9 @@ torsoF.bezierCurveTo(526,352,544,320,548,262);
 torsoF.bezierCurveTo(550,218,526,200,472,194);
 torsoF.quadraticCurveTo(426,188,422,165);torsoF.closePath();
 const BOSSES=[
- {name:'コリの帝王 ガンコ親方',boss:'hard',deco:'hachimaki',worry:[2,5,4],wn:'岩のような肩',hair:'#1a1414',skin:['#e6b088','#bd7e56'],note:'BOSS',rule:'固いツボは2回押さないと効かない！'},
- {name:'小悪魔 ぬるりちゃん',hs2:'twintail',boss:'move',f:true,style:'cat',pat:'hearts',worry:[7,8,9],wn:'腰のだるさ',hair:'#4a2357',skin:['#fbe0cc','#ebbd9c'],top:'#3b2b5c',band:'#ff3d9a',note:'BOSS',rule:'ツボが逃げ回る！'},
- {name:'古傷の鉄人 アイアン鉄山',boss:'scars',deco:'scars',worry:[1,4,6],wn:'背中のこわばり',hair:'#2a1010',skin:['#d9a074','#b07448'],note:'BOSS',rule:'古傷だらけ！よく見て押せ！'},
+ {name:'コリの帝王 ガンコ親方',bimg:'boss_ganko',boss:'hard',deco:'hachimaki',worry:[2,5,4],wn:'岩のような肩',hair:'#1a1414',skin:['#e6b088','#bd7e56'],note:'BOSS',rule:'固いツボは2回押さないと効かない！'},
+ {name:'小悪魔 ぬるりちゃん',bimg:'boss_nururi',hs2:'twintail',boss:'move',f:true,style:'cat',pat:'hearts',worry:[7,8,9],wn:'腰のだるさ',hair:'#4a2357',skin:['#fbe0cc','#ebbd9c'],top:'#3b2b5c',band:'#ff3d9a',note:'BOSS',rule:'ツボが逃げ回る！'},
+ {name:'古傷の鉄人 アイアン鉄山',bimg:'boss_tetsuzan',boss:'scars',deco:'scars',worry:[1,4,6],wn:'背中のこわばり',hair:'#2a1010',skin:['#d9a074','#b07448'],note:'BOSS',rule:'古傷だらけ！よく見て押せ！'},
 ];
 // 裏モード：女性のみ
 const URA_EXTRA=[
@@ -751,9 +751,9 @@ const URA_EXTRA=[
  {name:'ヨガ講師 まりなさん',hs2:'ponylo',f:true,style:'ribbon',pat:'stripes',worry:[7,8,10],wn:'腰のハリ',hair:'#2a2233',skin:['#f6d6ba','#e2b08c'],top:'#d0e8ff',band:'#2fe0c6',note:'ポーズのやりすぎ'},
 ];
 const URA_BOSSES=[
- {name:'ツボ固めの女王 カチコさま',hs2:'bunhi',boss:'hard',f:true,style:'ribbon',pat:'stripes',worry:[2,5,4],wn:'カチコチの肩',hair:'#1d1a24',skin:['#f8dcc4','#e6b796'],top:'#5a1a2e',band:'#ffc93c',note:'BOSS',rule:'固いツボは2回押さないと効かない！'},
+ {name:'ツボ固めの女王 カチコさま',bimg:'boss_kachiko',hs2:'bunhi',boss:'hard',f:true,style:'ribbon',pat:'stripes',worry:[2,5,4],wn:'カチコチの肩',hair:'#1d1a24',skin:['#f8dcc4','#e6b796'],top:'#5a1a2e',band:'#ffc93c',note:'BOSS',rule:'固いツボは2回押さないと効かない！'},
  null, // ぬるりちゃん（通常BOSSと共通）
- {name:'元女子プロ アイアン鉄子',hs2:'ponyhi',boss:'scars',deco:'scars',f:true,style:'twin',pat:'dots',worry:[1,4,6],wn:'背中のこわばり',hair:'#5a1a1a',skin:['#f2cfae','#dba881'],top:'#2b3a5c',band:'#e8213f',note:'BOSS',rule:'古傷だらけ！よく見て押せ！'},
+ {name:'元女子プロ アイアン鉄子',bimg:'boss_tetsuko',hs2:'ponyhi',boss:'scars',deco:'scars',f:true,style:'twin',pat:'dots',worry:[1,4,6],wn:'背中のこわばり',hair:'#5a1a1a',skin:['#f2cfae','#dba881'],top:'#2b3a5c',band:'#e8213f',note:'BOSS',rule:'古傷だらけ！よく見て押せ！'},
 ];
 // 激裏モード：全員おっさん
 const OSSAN=[
@@ -766,9 +766,9 @@ const OSSAN=[
  {name:'ゴルフ帰りの社長 イワオさん',o:true,hs:'barcode',hige:true,worry:[4,14,13],wn:'背中のこり',hair:'#444',skin:['#e9b083','#c4835a'],note:'スコア108'},
 ];
 const OSSAN_BOSSES=[
- {name:'肩こり歴50年 カッチカチ会長',o:true,boss:'hard',hs:'bald',deco:'hachimaki',haramaki:true,hige:true,worry:[2,5,4],wn:'鉄板の肩',hair:'#ddd',skin:['#eab68c','#c58a62'],note:'BOSS',rule:'固いツボは2回押さないと効かない！'},
- {name:'こそばがり 逃げ腰部長',o:true,boss:'move',hs:'barcode',backhair:true,worry:[7,8,10],wn:'逃げ腰',hair:'#2b2320',skin:['#f0c39b','#cf9670'],note:'BOSS',rule:'ツボが逃げ回る！'},
- {name:'古傷自慢 元ラガーマン鬼瓦',o:true,boss:'scars',deco:'scars',hs:'kakugari',backhair:true,worry:[1,4,6],wn:'背中のこわばり',hair:'#111',skin:['#d9a074','#b07448'],note:'BOSS',rule:'古傷だらけ！よく見て押せ！'},
+ {name:'肩こり歴50年 カッチカチ会長',bimg:'boss_kaicho',o:true,boss:'hard',hs:'bald',deco:'hachimaki',haramaki:true,hige:true,worry:[2,5,4],wn:'鉄板の肩',hair:'#ddd',skin:['#eab68c','#c58a62'],note:'BOSS',rule:'固いツボは2回押さないと効かない！'},
+ {name:'こそばがり 逃げ腰部長',bimg:'boss_bucho',o:true,boss:'move',hs:'barcode',backhair:true,worry:[7,8,10],wn:'逃げ腰',hair:'#2b2320',skin:['#f0c39b','#cf9670'],note:'BOSS',rule:'ツボが逃げ回る！'},
+ {name:'古傷自慢 元ラガーマン鬼瓦',bimg:'boss_onigawara',o:true,boss:'scars',deco:'scars',hs:'kakugari',backhair:true,worry:[1,4,6],wn:'背中のこわばり',hair:'#111',skin:['#d9a074','#b07448'],note:'BOSS',rule:'古傷だらけ！よく見て押せ！'},
 ];
 // ぽっちゃり体型
 const torsoO=new Path2D();
@@ -1422,6 +1422,7 @@ function ossanFace(c,mood){
   return o;
 }
 function faceSVG(c,mood){
+  if(c.bimg)return '<defs><clipPath id="fcb_'+c.bimg+'"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/'+c.bimg+'.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcb_'+c.bimg+')" preserveAspectRatio="xMidYMid slice"/>';
   if(c.guest==='gemu')return SENSEI.g.face+(mood==='tired'?'<path d="M50 22 q2 4 0 6 q-2 -2 0 -6z" fill="#8fd0ff"/>':mood==='happy'?'<path d="M54 18 c-2 -3 -6 0 -2 4 l2 2 l2 -2 c4 -4 0 -7 -2 -4z" fill="#ff5fa2"/>':'');
   if(c.guest==='ucchi'){const ink='#2a1f3d',sk=c.skin[0];let o=`<path d="M4 64c2-12 12-18 28-18s26 6 28 18z" fill="#18181e"/><text x="32" y="61" font-size="6" text-anchor="middle" fill="#ff3d9a" font-family="sans-serif" font-weight="bold">GS</text><ellipse cx="32" cy="35" rx="19.5" ry="18" fill="${sk}"/><path d="M22 49 q10 5 20 0" stroke="#c88a62" stroke-width="1.4" fill="none"/><path d="M13 31 Q12 12 32 11 Q52 12 51 31 Q49 21 41 19 Q32 23 22 19 Q16 22 13 31Z" fill="${c.hair}"/><ellipse cx="17" cy="41" rx="4" ry="2.6" fill="#e9876b" opacity=".5"/><ellipse cx="47" cy="41" rx="4" ry="2.6" fill="#e9876b" opacity=".5"/>`;
     o+=mood==='tired'?`<path d="M22 34 h6 M36 34 h6" stroke="${ink}" stroke-width="2" stroke-linecap="round"/><path d="M48 24 q2 4 0 6 q-2 -2 0 -6z" fill="#8fd0ff"/><path d="M27 43 q5 -3 10 0" stroke="${ink}" stroke-width="1.6" fill="none"/>`:
