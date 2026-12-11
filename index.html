@@ -13,6 +13,28 @@
 .achrow.on{opacity:1;border-color:#ffc93c;background:rgba(255,201,60,.08)}
 .achrow .an{font-weight:700;white-space:nowrap}.achrow .ad{color:var(--muted);font-size:12px;text-align:right}
 #dailyTxt{color:#ffe066}
+/* --- v2.2 グラフィックポリッシュ --- */
+.stage{box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(255,61,154,.12)}
+.overlay{background:radial-gradient(120% 90% at 50% 0%,rgba(58,38,110,.5),rgba(14,18,40,.78));backdrop-filter:blur(3px) saturate(1.15)}
+.big{background:linear-gradient(180deg,#ff5da2,#e8357e);box-shadow:0 5px 0 #a3125c,0 10px 22px rgba(232,53,126,.35);transition:transform .08s,box-shadow .08s,filter .15s}
+.big:hover{filter:brightness(1.08)}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #a3125c,0 6px 14px rgba(232,53,126,.3)}
+.big.sub{background:linear-gradient(180deg,#3a4480,#262f5c);box-shadow:0 5px 0 #141a38,0 8px 18px rgba(0,0,0,.35)}
+.mi{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 4px 10px rgba(0,0,0,.25)}
+.mi:hover{border-color:var(--pink)}
+.mi.primary{background:linear-gradient(90deg,rgba(232,53,126,.92),rgba(120,30,90,.78));border-color:#ff8fc6}
+.tile{background:linear-gradient(180deg,#232a5e,#171d42);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.stbox{box-shadow:0 0 44px rgba(255,61,154,.3),0 24px 60px rgba(0,0,0,.5)}
+.logo .l{filter:drop-shadow(0 4px 0 var(--paper-ink)) drop-shadow(0 0 18px rgba(255,61,154,.45))}
+@keyframes logofloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#ovTitle .logo{animation:logofloat 4.5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){#ovTitle .logo{animation:none}}
+.box{background:linear-gradient(180deg,rgba(38,47,92,.94),rgba(23,29,58,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 12px rgba(0,0,0,.3)}
+input[type=range]{accent-color:var(--pink)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#achList::-webkit-scrollbar,.dexgrid::-webkit-scrollbar{width:8px}
+#achList::-webkit-scrollbar-thumb,.dexgrid::-webkit-scrollbar-thumb{background:#3a4480;border-radius:4px}
+.rlist li{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 </style>
 </head><body>
 <title>深夜のツボ押し整体院</title>
@@ -476,7 +498,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="dailyTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v2.1　presented by GAME SALOON</div>
+        <div class="credit">v2.2　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -533,7 +555,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v2.1　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v2.2　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -1445,6 +1467,7 @@ function drawTsubo(a,t){
   ctx.save();ctx.translate(x,y);
   if(a.kind==='scar'){ctx.scale(s,s);
     ctx.fillStyle='rgba(70,40,110,.75)';ctx.beginPath();ctx.ellipse(0,0,20,15,.4,0,7);ctx.fill();
+    if(rem<.35){ctx.shadowColor='#b18cff';ctx.shadowBlur=14*Math.abs(Math.sin(t*10))}
     ctx.strokeStyle='#c9b3ff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-8,-8);ctx.lineTo(8,8);ctx.moveTo(8,-8);ctx.lineTo(-8,8);ctx.stroke();
     ctx.strokeStyle='rgba(201,179,255,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,26,-Math.PI/2,-Math.PI/2+Math.PI*2*rem);ctx.stroke();
     ctx.restore();return;
@@ -1470,6 +1493,8 @@ function drawTsubo(a,t){
   {const gw=ctx.createRadialGradient(-4,-5,1,0,0,14);gw.addColorStop(0,'#ffffff');gw.addColorStop(1,'#f1e6f4');ctx.fillStyle=gw;ctx.beginPath();ctx.arc(0,0,13,0,7);ctx.fill();}
   ctx.fillStyle=late?'#9a9ab8':col;ctx.beginPath();ctx.arc(0,0,8,0,7);ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.ellipse(-2.5,-3,3.2,2.2,-.5,0,7);ctx.fill();
+  if(a.kind==='gold'){ctx.save();ctx.rotate(t*2.4);ctx.globalAlpha=.55+.35*Math.sin(t*7);ctx.fillStyle='#fff7cf';
+    ctx.beginPath();for(let k=0;k<8;k++){const rr=k%2?3.4:15,an=k*Math.PI/4;ctx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}ctx.closePath();ctx.fill();ctx.restore()}
   // ターゲットリング
   ctx.lineCap='round';
   if(just){ctx.shadowColor=a.kind==='gold'?'#ffc93c':'#ff3d9a';ctx.shadowBlur=18;ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.arc(0,0,22,0,7);ctx.stroke();ctx.shadowBlur=0;
