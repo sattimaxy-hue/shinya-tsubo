@@ -6,7 +6,14 @@
 <meta property="og:type" content="website"><meta property="og:image" content="https://sattimaxy-hue.github.io/shinya-tsubo/img/ogp2.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23141933'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%232fe0c6' stroke-width='9'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23ff3d9a'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<style>html{color-scheme:dark}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<style>html{color-scheme:dark}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}#ovAch{justify-content:flex-start;padding:8px}
+#ovAch .stbox{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px;gap:8px;border-radius:14px}
+#achList{display:flex;flex-direction:column;gap:6px;overflow:auto}
+.achrow{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;opacity:.5}
+.achrow.on{opacity:1;border-color:#ffc93c;background:rgba(255,201,60,.08)}
+.achrow .an{font-weight:700;white-space:nowrap}.achrow .ad{color:var(--muted);font-size:12px;text-align:right}
+#dailyTxt{color:#ffe066}
+</style>
 </head><body>
 <title>深夜のツボ押し整体院</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -457,6 +464,7 @@ body.playing .timebox .t{font-size:20px}
               <button type="button" class="mi" id="btnTEndless"><span class="cur">▶</span>エンドレス<small>ランキング挑戦</small></button>
               <button type="button" class="mi sm" id="btnTRank"><span class="cur">▶</span>ランキング</button>
               <button type="button" class="mi sm" id="btnTDex"><span class="cur">▶</span>ツボ図鑑</button>
+              <button type="button" class="mi sm" id="btnTAch"><span class="cur">▶</span>実績</button>
               <button type="button" class="mi sm" id="btnTHow"><span class="cur">▶</span>あそびかた</button>
               <button type="button" class="mi sm" id="btnTSet"><span class="cur">▶</span>せってい</button>
             </nav>
@@ -465,9 +473,10 @@ body.playing .timebox .t{font-size:20px}
           <div class="uramsg" id="uraMsg" hidden>裏モード解放！ 女性客だけが来店</div>
         </div>
         <div class="best" id="bestTxt"></div>
+        <div class="best" id="dailyTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v1.9　presented by GAME SALOON</div>
+        <div class="credit">v2.0　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -506,6 +515,14 @@ body.playing .timebox .t{font-size:20px}
         </div>
       </div>
 
+      <div class="overlay modal" id="ovAch" hidden>
+        <div class="stbox">
+          <div class="sthead"><h2>実績</h2><span class="sttot" id="achTot">0 / 16</span></div>
+          <div id="achList"></div>
+          <div class="rbtns"><button class="big sub" id="btnAchClose" type="button">とじる</button></div>
+        </div>
+      </div>
+
       <div class="overlay modal" id="ovSet" hidden>
         <div class="stbox setbox">
           <div class="sthead"><h2>せってい</h2></div>
@@ -516,7 +533,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v1.9　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v2.0　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -544,6 +561,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="reshead"><svg viewBox="0 0 64 64" id="srFace" aria-hidden="true"></svg><div class="result"><div class="rank" id="srTitle">STAGE CLEAR!</div><div class="srstars" id="srStars"></div></div></div>
           <div class="sc" id="srScore">0 点</div>
           <div class="tiles" id="srTiles"></div>
+          <div class="unlock" id="srAch" hidden></div>
           <div class="unlock" id="srMsg" hidden></div>
           <div class="say2" id="srSay"></div>
           <div class="rbtns"><button class="big" id="btnSNext" type="button">▶ 次のお客さん</button><button class="big sub" id="btnSRetry" type="button">もう一回</button><button class="big sub" id="btnSSel" type="button">ステージ選択</button></div>
@@ -557,6 +575,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="tiles" id="resTiles"></div>
         <div class="best" id="resBest"></div>
         <div class="unlock" id="resUnlock" hidden></div>
+        <div class="unlock" id="resAch" hidden></div>
         <div class="say2" id="resSay"></div>
         <form class="entry" id="entry" hidden>
           <label for="nameIn" class="lbl">ランキングに登録</label>
@@ -779,7 +798,7 @@ let bg=null;
 function newGame(first){
   const D=DIFF[diffKey];JW=D.jw;GW=D.gw;
   S={diff:diffKey,score:0,hearts:3,time:D.time,maxTime:D.time,cPerf:0,cHits:0,cMiss:0,starsSum:0,starsN:0,bump:0,faceFlash:null,combo:0,maxCombo:0,level:0,cured:0,
-     kori:100,seq:0,normN:0,bossN:0,bossWins:0,cur:null,sp:0,special:null,cutin:null,locks:[],guestsSeen:[],enterT:0,tut:tutDone?0:3,warned:false,lastSec:99,active:[],fx:[],texts:[],bubbles:[],ripples:[],
+     kori:100,seq:0,normN:0,bossN:0,bossWins:0,goldN:0,cur:null,sp:0,special:null,cutin:null,locks:[],guestsSeen:[],enterT:0,tut:tutDone?0:3,warned:false,lastSec:99,active:[],fx:[],texts:[],bubbles:[],ripples:[],
      spawnT:0.6,shake:0,press:null,perfect:0,hits:0,miss:0,clearT:0,flash:0,comboPop:0,rings:[],sparks:[],rays:[],tags:[],banner:null};
   S.mode=modeKey;S.play='endless';
   if(first){S.seq=1;setCustomer(first)}else nextCustomer();
@@ -1173,7 +1192,7 @@ let GW=DIFF[diffKey].gw;   // GREATの幅 ±秒
 const TIERS=[{c:30,m:4,n:'ゴッドハンド'},{c:20,m:3,n:'神業'},{c:10,m:2,n:'FEVER'},{c:5,m:1.5,n:'ノッてきた'},{c:0,m:1,n:''}];
 function tier(c){return TIERS.find(t=>c>=t.c)}
 function addCombo(){
-  S.combo++;S.maxCombo=Math.max(S.maxCombo,S.combo);S.comboPop=1;
+  S.combo++;S.maxCombo=Math.max(S.maxCombo,S.combo);dqHit('combo',S.maxCombo,true);S.comboPop=1;
   const c=S.combo;
   if(c===5||c===10||c===20||c===30||(c>30&&c%10===0)){
     const t=tier(c);
@@ -1712,9 +1731,9 @@ function hitTsubo(a,bd,x,y,auto,lock){
   const mult=tier(S.combo).m*(sp&&sp.kind==='f'?2:sp&&sp.kind==='g'?1.5:1)*(a.worry?2:1);
   let pts=(j==='P'?150:j==='G'?90:30)*(center?1.2:1)*mult, dk=(j==='P'?14:j==='G'?10:5)*(a.worry?1.6:1)*(cust().boss?.65:1)/cdiff(cust()).tough;
   if(!sp)S.sp=Math.min(100,S.sp+(j==='P'?10:j==='G'?5:0)+(a.worry?5:0)+(a.kind==='gold'?15:0));
-  if(a.kind==='gold'){pts=350*mult;dk=20;S.hearts=Math.min(3,S.hearts+1);sfx.gold();burst(x,y,'#ffc93c',44);S.flash=.25;
+  if(a.kind==='gold'){S.goldN++;dqHit('gold',1);pts=350*mult;dk=20;S.hearts=Math.min(3,S.hearts+1);sfx.gold();burst(x,y,'#ffc93c',44);S.flash=.25;
     floatText(x,y-34,(j==='P'?'PERFECT!! ':'')+'特効ツボ +'+Math.round(pts),'#ffc93c',34);react('gold',bx,214);sensei('gold');}
-  else if(j==='P'){S.perfect++;sfx.perfect();burst(x,y,a.worry?'#2fe0c6':'#ff3d9a',auto?16:34);burst(x,y,'#ffffff',auto?4:10);S.rings.push({x,y,t:.45,col:'#ffe066'});if(!auto)S.rays.push({x,y,t:.32,rot:Math.random()*6,col:a.worry?'94,242,220':'255,230,120'});
+  else if(j==='P'){S.perfect++;dqHit('perfect',1);sfx.perfect();burst(x,y,a.worry?'#2fe0c6':'#ff3d9a',auto?16:34);burst(x,y,'#ffffff',auto?4:10);S.rings.push({x,y,t:.45,col:'#ffe066'});if(!auto)S.rays.push({x,y,t:.32,rot:Math.random()*6,col:a.worry?'94,242,220':'255,230,120'});
     if(auto){floatText(x,y-30,'乱れ打ち！ +'+Math.round(pts),'#ffe066',26);}
     else{if(cust().f)for(let q=0;q<4;q++)floatText(x+(Math.random()-.5)*80,y-10-Math.random()*30,'♥','#ff7eb6',20+Math.random()*14);
       S.flash=.18;floatText(x,y-34,'PERFECT!!'+(center?' ど真ん中':''),'#ffe066',36);floatText(x,y-2,'+'+Math.round(pts),'#ffffff',24);
@@ -1759,7 +1778,7 @@ function mashHit(a,x,y,full){
 }
 function clearCustomer(){
   const boss=!!cust().boss, bonus=S.play==='stage'?0:boss?6:Math.max(4,9-S.level);
-  S.cured++;S.level++;S.active=[];S.time=Math.min(S.time+bonus,S.maxTime);S.clearT=boss?2.2:1.6;
+  S.cured++;dqHit('cured',1);if(boss)dqHit('boss',1);if(S.cMiss===0)dqHit('nomiss',1);S.level++;S.active=[];S.time=Math.min(S.time+bonus,S.maxTime);S.clearT=boss?2.2:1.6;
   const cst=cdiff(cust()).st,add=Math.round((boss?1500+S.level*100:300+S.level*50)*(.8+cst*.1));S.score+=add;sfx.clear();
   const gst=cust().guest;
   if(boss){S.bossWins++;S.banner={text:'BOSS撃破!!',sub:'ボーナス +'+add+'点',t:2,boss:false};S.flash=.3;burst(400,320,'#ffc93c',60);}
@@ -1787,6 +1806,7 @@ function endGame(reason){
   bgmStop();$('ovPause').hidden=true;
   const avg=S.starsN?S.starsSum/S.starsN:0;$('resTiles').innerHTML=[['施術完了',S.cured+'人'],['平均満足度',S.starsN?'★'+avg.toFixed(1):'―'],['BOSS撃破',S.bossWins],['最大コンボ',S.maxCombo],['PERFECT',S.perfect],['命中率',acc+'%']].map(([a,b])=>`<div class="tile"><b>${b}</b><span>${a}</span></div>`).join('');
   $('resFace').innerHTML=SN().face;
+  dqHit('score',S.score,true);achLine($('resAch'),stRun());
   {const t0=performance.now(),el=$('resScore');(function f(){const k=Math.min(1,(performance.now()-t0)/900);el.textContent=Math.round(sc*(1-Math.pow(1-k,3))).toLocaleString()+' 点';if(k<1&&phase==='over')requestAnimationFrame(f)})();}
   if(nb){burst(400,200,'#ffc93c',60);burst(400,200,'#ff3d9a',40);}
   S.runRank={score:sc,rank,acc};showEntry();
@@ -2315,6 +2335,7 @@ function showSRes(clear,reason){
   $('srTitle').textContent=clear?'STAGE CLEAR!':'施術失敗…';$('srTitle').style.color=clear?'':'#a9acd6';
   $('srStars').innerHTML='<b>'+'★'.repeat(stars)+'</b>'+'★'.repeat(3-stars);
   const acc=S.hits+S.miss?Math.round(S.hits/(S.hits+S.miss)*100):0;
+  dqHit('score',S.score,true);achLine($('srAch'),stRun());
   $('srTiles').innerHTML=(clear?[['時間ボーナス','+'+tb],['チップ','+'+(S.lastChip||0)],['最大コンボ',S.maxCombo],['PERFECT',S.perfect],['命中率',acc+'%'],['ベスト',(p.score[c.name]||0).toLocaleString()]]
     :[['原因','<b class="tx">'+reason+'</b>'],['コリ残り',Math.round(S.kori)+'%'],['最大コンボ',S.maxCombo],['PERFECT',S.perfect],['命中率',acc+'%']]).map(([a,b])=>`<div class="tile"><b>${b}</b><span>${a}</span></div>`).join('');
   {const sc=S.score,t0=performance.now(),el=$('srScore');(function f(){const k=Math.min(1,(performance.now()-t0)/800);el.textContent=Math.round(sc*(1-Math.pow(1-k,3))).toLocaleString()+' 点';if(k<1&&phase==='sres')requestAnimationFrame(f)})();}
@@ -2375,6 +2396,29 @@ function openDex(){if(phase==='play'||phase==='pause'||phase==='count')return;
   $('dexTot').textContent=n+' / '+TSUBO.length+(n===TSUBO.length?'　コンプリート！':'');
   $('ovDex').hidden=false;
 }
+
+/* ---------- デイリーチャレンジ＆実績 ---------- */
+function jstDate(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'})}
+const DQ=[{m:'perfect',t:'PERFECTを{n}回決める',n:15},{m:'cured',t:'お客さんを{n}人施術する',n:5},{m:'boss',t:'ボスを{n}体ほぐし切る',n:2},{m:'gold',t:'金のツボを{n}回押す',n:3},{m:'combo',t:'{n}コンボに到達する',n:25},{m:'score',t:'1プレイで{n}点出す',n:8000},{m:'nomiss',t:'ノーミスで{n}人施術する',n:3}];
+function dqToday(){const d=jstDate();let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;return DQ[h%DQ.length]}
+function dqLoad(){try{const o=JSON.parse(localStorage.getItem('tsubo-daily')||'null');if(o&&o.date===jstDate())return o}catch(e){}return{date:jstDate(),prog:0,done:false}}
+let DQST=dqLoad(),DQ_DONE_RUN=false;
+function dqSave(){try{localStorage.setItem('tsubo-daily',JSON.stringify(DQST))}catch(e){}}
+let ST={cured:0,perfect:0,gold:0,bosses:0,combo:0,score:0,sensei:{},ura:0,geki:0,dailyDays:0,ach:{}};
+try{const o=JSON.parse(localStorage.getItem('tsubo-stats2')||'null');if(o)ST=Object.assign(ST,o)}catch(e){}
+function stSave(){try{localStorage.setItem('tsubo-stats2',JSON.stringify(ST))}catch(e){}}
+function dqHit(m,v,isMax){const q=dqToday();if(q.m!==m||DQST.done)return;DQST.prog=isMax?Math.max(DQST.prog,v):DQST.prog+v;
+  if(DQST.prog>=q.n){DQST.done=true;DQ_DONE_RUN=true;ST.dailyDays++;stSave();if(S&&!S.banner)S.banner={text:'デイリーチャレンジ達成!!',sub:q.t.replace('{n}',q.n),t:2};sfx.clear()}
+  dqSave();renderDaily()}
+function renderDaily(){const el=$('dailyTxt');if(!el)return;const q=dqToday();el.textContent='📅 今日のチャレンジ：'+q.t.replace('{n}',q.n)+'（'+Math.min(DQST.prog,q.n)+' / '+q.n+'）'+(DQST.done?'　★達成済み':'')}
+const ACH=[['hajimete','はじめの一押し','お客さんを1人施術',s=>s.cured>=1],['cured50','常連メーカー','累計50人施術',s=>s.cured>=50],['cured200','街の名医','累計200人施術',s=>s.cured>=200],['perf100','精密な指先','PERFECT累計100回',s=>s.perfect>=100],['perf500','ゴッドフィンガー','PERFECT累計500回',s=>s.perfect>=500],['combo30','ノリノリ整体師','30コンボ到達',s=>s.combo>=30],['combo50','鬼コンボ','50コンボ到達',s=>s.combo>=50],['boss10','ボスハンター','ボス累計10体撃破',s=>s.bosses>=10],['gold20','金の手','金のツボ累計20回',s=>s.gold>=20],['score20k','二万点の壁','1プレイで20,000点',s=>s.score>=20000],['score50k','伝説の整体師','1プレイで50,000点',s=>s.score>=50000],['ura','裏の住人','裏モードで施術完了',s=>s.ura>=1],['geki','激裏の覇者','激裏モードで施術完了',s=>s.geki>=1],['sensei3','三者三様','3人の先生全員で施術完了',s=>Object.keys(s.sensei).length>=3],['zukan','ツボマスター','ツボ図鑑コンプリート',s=>Object.keys(DEX).filter(k=>DEX[k]>0).length>=22],['daily7','皆勤賞','デイリーチャレンジを7日達成',s=>s.dailyDays>=7]];
+function achCheck(){const nw=[];for(const[id,nm,ds,f]of ACH){if(!ST.ach[id]&&f(ST)){ST.ach[id]=jstDate();nw.push(nm)}}if(nw.length)stSave();return nw}
+function stRun(){if(!S)return[];ST.cured+=S.cured;ST.perfect+=S.perfect;ST.gold+=S.goldN||0;ST.bosses+=S.bossWins;ST.combo=Math.max(ST.combo,S.maxCombo);ST.score=Math.max(ST.score,S.score);if(S.cured>0){ST.sensei[senseiKey]=1;if(S.mode==='ura')ST.ura++;if(S.mode==='geki')ST.geki++}stSave();return achCheck()}
+function achLine(el,nw){const parts=[];if(DQ_DONE_RUN)parts.push('📅 デイリーチャレンジ達成！');if(nw&&nw.length)parts.push('🏆 実績解除：'+nw.join('／'));el.hidden=!parts.length;if(parts.length)el.textContent=parts.join('　');DQ_DONE_RUN=false}
+function renderAch(){const g=$('achList');g.innerHTML='';let n=0;for(const[id,nm,ds]of ACH){const un=!!ST.ach[id];if(un)n++;const d=document.createElement('div');d.className='achrow'+(un?' on':'');const a=document.createElement('span');a.className='an';a.textContent=(un?'🏆 ':'🔒 ')+nm;const b=document.createElement('span');b.className='ad';b.textContent=ds+(un?'（'+ST.ach[id]+' 達成）':'');d.append(a,b);g.appendChild(d)}$('achTot').textContent=n+' / '+ACH.length;$('ovAch').hidden=false}
+$('btnTAch').onclick=()=>{if(phase==='play'||phase==='pause'||phase==='count')return;$('ovStage').hidden=true;renderAch()};
+$('btnAchClose').onclick=()=>{$('ovAch').hidden=true};
+renderDaily();
 function renderVol(){[['vBgm','bgm'],['vSe','se'],['vVox','vox']].forEach(([id,k])=>{$(id).value=Math.round(VOL[k]*100);$(id+'T').textContent=Math.round(VOL[k]*100)})}
 [['vBgm','bgm'],['vSe','se'],['vVox','vox']].forEach(([id,k])=>{$(id).addEventListener('input',()=>{VOL[k]=$(id).value/100;renderVol();try{localStorage.setItem('tsubo-vol',JSON.stringify(VOL))}catch(e){}
   if(k==='bgm'&&BGM.on&&BGM.gain)BGM.gain.gain.setTargetAtTime(1.15*VOL.bgm*1.25,ac.currentTime,.1);if(k==='se')tone(880,.06,'square',.08)})});
@@ -2411,6 +2455,7 @@ function toTitle(){phase='title';S=null;if(titleOpened){$('tlPress').hidden=true
 function setBest(){
   const nx=GUESTS.find(g=>g.key!=='gemu'&&!guestUnlocked(g));
   $('bestTxt').textContent=(best?'ベストスコア '+best.toLocaleString()+' 点　':'')+(nx?'あと'+(nx.need-best).toLocaleString()+'点で ？？？ が来店':'スペシャルゲスト全員解放済み');
+  renderDaily();
 }
 let howFrom='title';
 function openHow(){if(phase==='play'||phase==='pause'||phase==='count'||phase==='sres')return;$('ovStage').hidden=true;howFrom=phase;$('ovTitle').hidden=true;$('ovResult').hidden=true;$('ovHow').hidden=false;phase='how'}
