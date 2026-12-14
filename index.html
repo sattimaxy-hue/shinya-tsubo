@@ -13,7 +13,7 @@
 .achrow.on{opacity:1;border-color:#ffc93c;background:rgba(255,201,60,.08)}
 .achrow .an{font-weight:700;white-space:nowrap}.achrow .ad{color:var(--muted);font-size:12px;text-align:right}
 #dailyTxt{color:#ffe066}
-/* --- v2.5 グラフィックポリッシュ --- */
+/* --- v2.6 グラフィックポリッシュ --- */
 .stage{box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(255,61,154,.12)}
 .overlay{background:radial-gradient(120% 90% at 50% 0%,rgba(58,38,110,.5),rgba(14,18,40,.78));backdrop-filter:blur(3px) saturate(1.15)}
 .big{background:linear-gradient(180deg,#ff5da2,#e8357e);box-shadow:0 5px 0 #a3125c,0 10px 22px rgba(232,53,126,.35);transition:transform .08s,box-shadow .08s,filter .15s}
@@ -498,7 +498,7 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="dailyTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v2.5　presented by GAME SALOON</div>
+        <div class="credit">v2.6　presented by GAME SALOON</div>
         <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
       </div>
 
@@ -555,7 +555,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v2.5　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v2.6　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -2301,7 +2301,7 @@ const GAME_URL=/claude\.ai|claudeusercontent|claude\.site/.test(location.hostnam
 function shareText(){const r=S.runRank||{};return `【深夜のツボ押し整体院】\n${DIFF[S.diff].lbl}モードで ${S.score.toLocaleString()}点！\n称号「${r.rank||''}」／施術 ${S.cured}人／最大 ${S.maxCombo}コンボ\n先生：${SN().name}\n${GAME_URL}`}
 
 /* ---------- 結果カード画像 ---------- */
-function makeCard(){
+function makeCard(simg){
   const cv=document.createElement('canvas');cv.width=1200;cv.height=630;const x=cv.getContext('2d');
   const g=x.createLinearGradient(0,0,0,630);g.addColorStop(0,'#171c3d');g.addColorStop(1,'#232a5e');x.fillStyle=g;x.fillRect(0,0,1200,630);
   x.strokeStyle='rgba(255,201,60,.5)';x.lineWidth=3;x.strokeRect(14,14,1172,602);
@@ -2313,15 +2313,19 @@ function makeCard(){
   x.fillStyle='#fff';x.font='700 120px '+F();x.fillText(S.score.toLocaleString(),64,368);
   x.fillStyle='#d6dbee';x.font='700 40px '+F();x.fillText('点',64+S.score.toLocaleString().length*72+8,368);
   x.font='400 38px '+F();x.fillStyle='#d6dbee';
-  x.fillText('施術 '+S.cured+'人　最大 '+S.maxCombo+'コンボ　PERFECT '+S.perfect+'回',64,452);
+  x.font='400 33px '+F();x.fillText('施術 '+S.cured+'人　最大 '+S.maxCombo+'コンボ　PERFECT '+S.perfect+'回',64,452);
   x.fillText('先生：'+SN().name+'　難易度：'+DIFF[S.diff].lbl+(S.mode==='ura'?'　裏モード':S.mode==='geki'?'　激裏モード':''),64,512);
   x.fillStyle='#9aa0c8';x.font='400 30px '+F();
   x.fillText(jstDate()+'　sattimaxy-hue.github.io/shinya-tsubo/',64,576);
   x.fillStyle='#ff3d9a';x.font='700 30px '+F();x.textAlign='right';x.fillText('presented by GAME SALOON',1136,64);x.textAlign='left';
+  if(simg){x.save();x.beginPath();x.arc(1024,300,138,0,7);x.clip();x.drawImage(simg,886,162,276,276);x.restore();
+    x.beginPath();x.arc(1024,300,138,0,7);x.strokeStyle='#ffc93c';x.lineWidth=6;x.stroke();
+    x.beginPath();x.arc(1024,300,146,0,7);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;x.stroke()}
   return cv;
 }
-$('btnCard').onclick=()=>{try{
-  const cv=makeCard();const url=cv.toDataURL('image/png');
+$('btnCard').onclick=async()=>{try{
+  const simg=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src={m:'img/sensei_m.webp',f:'img/sensei_f2.webp',g:'img/sensei_g.webp'}[senseiKey];setTimeout(()=>res(null),1500)});
+  const cv=makeCard(simg);const url=cv.toDataURL('image/png');
   $('cardImg').src=url;$('cardWrap').hidden=false;$('shareMsg').textContent='結果カードを作りました！';
   if(navigator.canShare){cv.toBlob(async b=>{if(!b)return;const f=new File([b],'tsubo-result.png',{type:'image/png'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'深夜のツボ押し整体院'})}catch(e){}}},'image/png')}
   $('cardWrap').scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -2524,6 +2528,7 @@ $('cQuit').onclick=()=>{vStop();if(phase==='play'||phase==='pause')endGame('施�
 $('pauseBtn').onclick=()=>{phase==='pause'?resumeGame():pauseGame()};$('btnResume').onclick=resumeGame;$('btnPauseQuit').onclick=()=>{endGame('施術を中断した')};
 
 $('pickG').hidden=!gemuUnlocked();setSensei(senseiKey);setBest();renderUra();renderTowel();renderDiff();resize();requestAnimationFrame(loop);
+setTimeout(()=>{['img/sensei_m.webp','img/sensei_f2.webp','img/sensei_g.webp','img/boss_ganko.webp','img/boss_nururi.webp','img/boss_tetsuzan.webp','img/boss_kachiko.webp','img/boss_tetsuko.webp','img/boss_kaicho.webp','img/boss_bucho.webp','img/boss_onigawara.webp'].forEach(p=>{const i=new Image();i.src=p})},1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{});
 })();
 </script>
