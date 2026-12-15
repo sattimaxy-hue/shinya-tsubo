@@ -13,7 +13,7 @@
 .achrow.on{opacity:1;border-color:#ffc93c;background:rgba(255,201,60,.08)}
 .achrow .an{font-weight:700;white-space:nowrap}.achrow .ad{color:var(--muted);font-size:12px;text-align:right}
 #dailyTxt{color:#ffe066}
-/* --- v2.6 グラフィックポリッシュ --- */
+/* --- v2.7 グラフィックポリッシュ --- */
 .stage{box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(255,61,154,.12)}
 .overlay{background:radial-gradient(120% 90% at 50% 0%,rgba(58,38,110,.5),rgba(14,18,40,.78));backdrop-filter:blur(3px) saturate(1.15)}
 .big{background:linear-gradient(180deg,#ff5da2,#e8357e);box-shadow:0 5px 0 #a3125c,0 10px 22px rgba(232,53,126,.35);transition:transform .08s,box-shadow .08s,filter .15s}
@@ -477,6 +477,7 @@ body.playing .timebox .t{font-size:20px}
           <button type="button" class="pk" role="radio" data-s="m" id="pickM"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcm"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_m.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcm)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゆうじ先生</b><small>筋肉整体師／必殺：ツボ乱れ打ち（全自動PERFECT・得点6割）</small></span></button>
           <button type="button" class="pk" role="radio" data-s="f" id="pickF"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcf"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_f2.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcf)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゆめ先生</b><small>必殺：タイムストップ（時間停止＋得点2倍）</small></span></button>
           <button type="button" class="pk" role="radio" data-s="g" id="pickG" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fcg"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_g.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcg)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>ゲムサルちゃん</b><small>必殺：トリプルロックオン（近い3つを同時PERFECT）</small></span></button>
+                    <button type="button" class="pk" role="radio" data-s="h" id="pickH" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fch"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_h.webp" x="2" y="2" width="60" height="60" clip-path="url(#fch)" preserveAspectRatio="xMidYMid slice"/></svg><span><b>はづき先生</b><small>隠し整体師／必殺：めたんシールド（ミス無効・コンボ維持）</small></span></button>
         </div>
           </div>
           <div class="tl-col">
@@ -498,8 +499,8 @@ body.playing .timebox .t{font-size:20px}
         <div class="best" id="dailyTxt"></div>
         <div class="best" id="loadTxt"></div>
         <div class="disc">※ゲームです。ツボの位置・効果は簡略化したもので、実際の効果を保証するものではありません。</div>
-        <div class="credit">v2.6　presented by GAME SALOON</div>
-        <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん</div>
+        <div class="credit">v2.7　presented by GAME SALOON</div>
+        <div class="credit" style="font-size:11px;opacity:.75">先生ボイス：VOICEVOX:玄野武宏／VOICEVOX:春日部つむぎ／VOICEVOX:ずんだもん／VOICEVOX:四国めたん</div>
       </div>
 
       <div class="overlay" id="ovPause" hidden>
@@ -555,7 +556,7 @@ body.playing .timebox .t{font-size:20px}
           <div class="vibrow" id="vibRow" hidden><span>振動</span><button type="button" id="vibBtn" aria-pressed="true">ON</button></div>
           <div class="rbtns"><button class="big sub" id="btnReset" type="button">記録をリセット</button><button class="big sub" id="btnSetClose" type="button">とじる</button></div>
           <p class="disc" id="resetMsg"></p>
-          <div class="verline">深夜のツボ押し整体院 v2.6　presented by GAME SALOON</div>
+          <div class="verline">深夜のツボ押し整体院 v2.7　presented by GAME SALOON</div>
         </div>
       </div>
 
@@ -787,6 +788,7 @@ const GUESTS=[
  {key:'ucchi',need:30000,name:'オーナー うっちー',guest:'ucchi',lk:'u',o:true,hs:'allback',worry:[2,7,4],wn:'店の立ち仕事で肩と腰',hair:'#2b2320',skin:['#f0c39b','#cf9670'],note:'ゲームサルーンのオーナー'},
 ];
 function gemuUnlocked(){try{if(localStorage.getItem('tsubo-gemu')==='1')return true}catch(e){}return best>=15000}
+function hazukiUnlocked(){try{if(localStorage.getItem('tsubo-hazuki')==='1')return true}catch(e){}return best>=30000}
 function guestUnlocked(g){return g.key==='gemu'?gemuUnlocked():best>=g.need}
 // お客さんごとの難易度：st=★、spd=輪っかの速さ倍率、tough=コリの硬さ(1=普通)、scar=古傷の出やすさ、wig=ツボの揺れ
 const CDIFF={
@@ -1224,6 +1226,7 @@ function addCombo(){
   }
 }
 function breakCombo(){
+  if(S.special&&S.special.kind==='h')return;
   if(S.combo>=5){S.banner={text:'COMBO BREAK',sub:S.combo+' コンボで途切れた…',t:1.1,bad:true};sfx.brk();}
   S.combo=0;
 }
@@ -1656,9 +1659,14 @@ const SENSEI={
  f:{name:'ゆめ先生',face:`<defs><clipPath id="fcf"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_f2.webp" x="2" y="2" width="60" height="60" clip-path="url(#fcf)" preserveAspectRatio="xMidYMid slice"/>`,
     intro:'光ったツボを狙ってね！重なった瞬間がチャンスよ',fever:'フィーバー突入！その手、止めないで！',godhand:'ゴッドハンド…私の上を行ったわね！',combo:c=>c+'連続！いいリズムよ！',
     wrong:'そこはツボじゃないよ！よく見て！',scar:'古傷はダメ！そっとしてあげて',gold:'金のツボ！体力も回復ね♪',just:'ジャストタイミング！いい感じ！',
-    early:'早い早い！輪っかが重なるまで待って',late:'遅いよ〜！光った瞬間を狙って',clear:'スッキリしたね！次のお客さんどうぞ〜',guest:'わっ、スペシャルゲストよ！',spReady:'ゲージMAX！必殺技いっちゃって！',spGo:'アロマ・タイムストップ！',boss:'ボスが来たわよ！気をつけて！',bossWin:'ボス撃破！さすがね！',endTop:'ねえ、うちのお店で働かない？',end:'おつかれさま！また来てね'}};
-let senseiKey='m';try{const v=localStorage.getItem('tsubo-sensei');if(v==='m'||v==='f'||v==='g')senseiKey=v}catch(e){}
+    early:'早い早い！輪っかが重なるまで待って',late:'遅いよ〜！光った瞬間を狙って',clear:'スッキリしたね！次のお客さんどうぞ〜',guest:'わっ、スペシャルゲストよ！',spReady:'ゲージMAX！必殺技いっちゃって！',spGo:'アロマ・タイムストップ！',boss:'ボスが来たわよ！気をつけて！',bossWin:'ボス撃破！さすがね！',endTop:'ねえ、うちのお店で働かない？',end:'おつかれさま！また来てね'},
+ h:{name:'はづき先生',face:`<defs><clipPath id="fch2"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#262f5c"/><image href="img/sensei_h.webp" x="2" y="2" width="60" height="60" clip-path="url(#fch2)" preserveAspectRatio="xMidYMid slice"/>`,
+    intro:'べ、別にあんたのためじゃないけど…光ったツボ、押してみなさい',fever:'フィーバー！？…まあ、悪くないんじゃない',godhand:'ゴッドハンド…！？ す、すごいじゃない…！',combo:c=>c+'連続。…ふん、やるじゃん',
+    wrong:'そこじゃない！ツボ、よく見なさい！',scar:'古傷はダメ！…痛くないように、そっとね',gold:'金のツボ！…ラッキーじゃない',just:'ジャスト。…今のは、まあ良かったよ',
+    early:'早い！輪っかが重なるまで待ちなさい',late:'遅い！光った瞬間、逃さないで',clear:'ほぐれたわね。…次、どうぞ',guest:'特別なお客さん…！？ 気合い入れなさい',spReady:'ゲージ満タン。…使いたきゃ使いなさい',spGo:'絶対防御・めたんシールド！',boss:'ボス…！？ 負けたら許さないから',bossWin:'ボス撃破…！や、やるじゃない！',endTop:'わ、私を超えた…！？ 認めてあげる…！',end:'おつかれ。…また来ても、いいんだから'}};
+let senseiKey='m';try{const v=localStorage.getItem('tsubo-sensei');if(v==='m'||v==='f'||v==='g'||v==='h')senseiKey=v}catch(e){}
 if(senseiKey==='g'&&!gemuUnlocked())senseiKey='m';
+if(senseiKey==='h'&&!hazukiUnlocked())senseiKey='m';
 function SN(){return SENSEI[senseiKey]}
 function setSensei(k){senseiKey=k;setTimeout(buildFaceImg,0);try{localStorage.setItem('tsubo-sensei',k)}catch(e){}
   $('senseiFace').innerHTML=SN().face;$('sName').textContent=SN().name;
@@ -1729,7 +1737,7 @@ function hitTsubo(a,bd,x,y,auto,lock){
   const sp=S.special;
   if(a.kind==='scar'){
     S.active.splice(S.active.indexOf(a),1);
-    S.hearts--;breakCombo();S.shake=.4;S.cMiss+=2;S.faceFlash={mood:'tired',t:.8};sfx.ouch();burst(x,y,'#8a6dff',18);
+    if(S.special&&S.special.kind==='h'){floatText(x,y-52,'シールド！','#7fe0a8',22)}else{S.hearts--;S.cMiss+=2}breakCombo();S.shake=.4;S.faceFlash={mood:'tired',t:.8};sfx.ouch();burst(x,y,'#8a6dff',18);
     floatText(x,y-24,'いたっ！','#c9b3ff',34);react('ouch',x>400?620:180,214,'dark');sensei('scar');
     if(S.hearts<=0)endGame('ハートがなくなった…');
     return;
@@ -1759,7 +1767,7 @@ function hitTsubo(a,bd,x,y,auto,lock){
   if(!sp)S.sp=Math.min(100,S.sp+(j==='P'?10:j==='G'?5:0)+(a.worry?5:0)+(a.kind==='gold'?15:0));
   if(a.kind==='gold'){S.goldN++;dqHit('gold',1);pts=350*mult*(auto?.6:1);dk=20;S.hearts=Math.min(3,S.hearts+1);sfx.gold();burst(x,y,'#ffc93c',44);S.flash=.25;
     floatText(x,y-34,(j==='P'?'PERFECT!! ':'')+'特効ツボ +'+Math.round(pts),'#ffc93c',34);react('gold',bx,214);sensei('gold');}
-  else if(j==='P'){S.perfect++;dqHit('perfect',1);sfx.perfect();burst(x,y,a.worry?'#2fe0c6':'#ff3d9a',auto?16:34);burst(x,y,'#ffffff',auto?4:10);S.rings.push({x,y,t:.45,col:'#ffe066'});if(!auto)S.rays.push({x,y,t:.32,rot:Math.random()*6,col:a.worry?'94,242,220':'255,230,120'});
+  else if(j==='P'){if(sp&&sp.kind==='h'){S.score+=50;floatText(x,y-64,'シールド +50','#7fe0a8',20)}S.perfect++;dqHit('perfect',1);sfx.perfect();burst(x,y,a.worry?'#2fe0c6':'#ff3d9a',auto?16:34);burst(x,y,'#ffffff',auto?4:10);S.rings.push({x,y,t:.45,col:'#ffe066'});if(!auto)S.rays.push({x,y,t:.32,rot:Math.random()*6,col:a.worry?'94,242,220':'255,230,120'});
     if(auto){floatText(x,y-30,'乱れ打ち！ +'+Math.round(pts),'#ffe066',26);}
     else{if(cust().f)for(let q=0;q<4;q++)floatText(x+(Math.random()-.5)*80,y-10-Math.random()*30,'♥','#ff7eb6',20+Math.random()*14);
       S.flash=.18;floatText(x,y-34,'PERFECT!!'+(center?' ど真ん中':''),'#ffe066',36);floatText(x,y-2,'+'+Math.round(pts),'#ffffff',24);
@@ -1822,9 +1830,10 @@ function endGame(reason){
   if(S&&S.play==='stage'){stageFail(reason);return}
   phase='over';
   const sc=S.score;let nb=false;
-  const before=GUESTS.filter(guestUnlocked).map(g=>g.key);
+  const before=GUESTS.filter(guestUnlocked).map(g=>g.key);const wasH=hazukiUnlocked();
   if(sc>best){best=sc;nb=true;try{localStorage.setItem('tsubo-best',best)}catch(e){}}
   const newly=GUESTS.filter(g=>guestUnlocked(g)&&!before.includes(g.key));if(newly.some(g=>g.key==='gemu'))$('pickG').hidden=false;
+  if(!wasH&&hazukiUnlocked()){$('pickH').hidden=false;$('resUnlock').hidden=false;$('resUnlock').textContent=($('resUnlock').textContent&&newly.length?$('resUnlock').textContent+'　':'')+'★隠しキャラ解放！ はづき先生が整体師として選べるようになった！';[659,880,1109].forEach((f,i)=>setTimeout(()=>tone(f,.18,'square',.08),1200+i*110));}
   $('resUnlock').hidden=!newly.length;if(newly.length){$('resUnlock').textContent='★NEW 次から「'+newly.map(g=>g.name).join('」「')+'」が来店するように！';[523,784,1047,1568].forEach((f,i)=>setTimeout(()=>tone(f,.18,'square',.08),900+i*110));}
   const rank=sc>=40000?'ゴッドハンド':sc>=22000?'名人整体師':sc>=10000?'一人前':sc>=3000?'見習い':'まだまだ修行中';
   $('resReason').textContent=reason+'　／　難易度：'+DIFF[S.diff].lbl;$('resRank').textContent=rank;$('resScore').textContent=sc.toLocaleString()+' 点';
@@ -1960,9 +1969,9 @@ let wasPlaying=false;
 function loop(now){const pl=phase==='play'||phase==='count'||phase==='pause';if(pl!==wasPlaying){wasPlaying=pl;document.body.classList.toggle('playing',pl);if(pl&&innerWidth<=820)setTimeout(()=>document.querySelector('.hud').scrollIntoView({block:'start',behavior:'smooth'}),60)}const dt=Math.min(.05,(now-prev)/1000);prev=now;const t=now/1000;update(dt,t);render(t);hud();requestAnimationFrame(loop)}
 
 /* ---------- 必殺技 ---------- */
-const SPECIAL={m:{name:'千手観音・ツボ乱れ打ち',dur:5,col:'#ffc93c'},f:{name:'アロマ・タイムストップ',dur:6,col:'#c9a7ff'},g:{name:'トリプルロックオン',dur:6,col:'#3fa9ff'}};
+const SPECIAL={m:{name:'千手観音・ツボ乱れ打ち',dur:5,col:'#ffc93c'},f:{name:'アロマ・タイムストップ',dur:6,col:'#c9a7ff'},g:{name:'トリプルロックオン',dur:6,col:'#3fa9ff'},h:{name:'絶対防御・めたんシールド',dur:8,col:'#7fe0a8'}};
 let faceImg=new Image();
-function buildFaceImg(){faceImg=new Image();faceImg.src={m:'img/sensei_m.webp',f:'img/sensei_f2.webp',g:'img/sensei_g.webp'}[senseiKey]}
+function buildFaceImg(){faceImg=new Image();faceImg.src={m:'img/sensei_m.webp',f:'img/sensei_f2.webp',g:'img/sensei_g.webp',h:'img/sensei_h.webp'}[senseiKey]}
 function activateSpecial(){
   if(phase!=='play'||!S||S.sp<100||S.special||S.clearT>0)return;
   const k=senseiKey,def=SPECIAL[k];
@@ -1984,6 +1993,8 @@ function drawSpecial(t){
         for(let q=0;q<4;q++){const an=q*Math.PI/2+t*2;ctx.beginPath();ctx.arc(a.x,a.y,r,an,an+.9);ctx.stroke()}
         ctx.font='800 13px "DotGothic16",monospace';ctx.textAlign='center';ctx.fillStyle=c;ctx.fillText('LOCK',a.x,a.y-r-6);});
       S.locks.forEach(l=>{ctx.strokeStyle=l.col;ctx.globalAlpha=l.t/.3;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(l.x0,l.y0);ctx.lineTo(l.x,l.y);ctx.stroke();ctx.globalAlpha=1});}
+    else if(sp.kind==='h'){ctx.fillStyle='rgba(127,224,168,.10)';ctx.fillRect(-20,-20,840,640);
+      S.active.forEach(a=>{ctx.strokeStyle='rgba(127,224,168,.75)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(a.x,a.y,34+4*Math.sin(t*8+a.x),t*3,t*3+4.4);ctx.stroke()});}
     else{ctx.fillStyle='rgba(255,201,60,.12)';ctx.fillRect(-20,-20,840,640);
       S.active.forEach(a=>{if(a.kind==='scar')return;ctx.strokeStyle='rgba(255,215,90,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(a.x,a.y,36+6*Math.sin(t*12),t*4,t*4+4);ctx.stroke()});}
     const def=SPECIAL[sp.kind];ctx.font='800 20px "M PLUS Rounded 1c",sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#2a1f3d';
@@ -2324,7 +2335,7 @@ function makeCard(simg){
   return cv;
 }
 $('btnCard').onclick=async()=>{try{
-  const simg=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src={m:'img/sensei_m.webp',f:'img/sensei_f2.webp',g:'img/sensei_g.webp'}[senseiKey];setTimeout(()=>res(null),1500)});
+  const simg=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src={m:'img/sensei_m.webp',f:'img/sensei_f2.webp',g:'img/sensei_g.webp',h:'img/sensei_h.webp'}[senseiKey];setTimeout(()=>res(null),1500)});
   const cv=makeCard(simg);const url=cv.toDataURL('image/png');
   $('cardImg').src=url;$('cardWrap').hidden=false;$('shareMsg').textContent='結果カードを作りました！';
   if(navigator.canShare){cv.toBlob(async b=>{if(!b)return;const f=new File([b],'tsubo-result.png',{type:'image/png'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'深夜のツボ押し整体院'})}catch(e){}}},'image/png')}
@@ -2484,7 +2495,7 @@ function openSet(){if(phase==='play'||phase==='pause'||phase==='count')return;tr
   renderVol();resetArm=false;$('btnReset').textContent='記録をリセット';$('resetMsg').textContent='';$('ovSet').hidden=false}
 $('btnReset').onclick=()=>{if(!resetArm){resetArm=true;$('btnReset').textContent='本当に消す？もう一度押す';$('resetMsg').textContent='ステージの★、ベストスコア、図鑑、解放した要素が消えます（ランキングは消えません）';return}
   try{Object.keys(localStorage).filter(k=>/^tsubo-(stg-|best|dex|gemu|ura|geki|mode|tut)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
-  DEX={};DEX_SEEN={};best=0;uraUnlocked=false;gekiUnlocked=false;modeKey='normal';$('pickG').hidden=true;if(senseiKey==='g')setSensei('m');renderUra();setBest();
+  DEX={};DEX_SEEN={};best=0;uraUnlocked=false;gekiUnlocked=false;modeKey='normal';$('pickG').hidden=true;$('pickH').hidden=true;if(senseiKey==='g'||senseiKey==='h')setSensei('m');renderUra();setBest();
   resetArm=false;$('btnReset').textContent='記録をリセット';$('resetMsg').textContent='リセットしました'};
 $('btnResTitle').onclick=()=>toTitle();$('btnTDex').onclick=openDex;$('btnDexClose').onclick=()=>{$('ovDex').hidden=true};
 function renderVib(){const b=$('vibBtn');b.setAttribute('aria-pressed',vibOn?'true':'false');b.textContent=vibOn?'ON':'OFF'}
@@ -2527,8 +2538,8 @@ document.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{setSensei(b.dataset.s
 $('cQuit').onclick=()=>{vStop();if(phase==='play'||phase==='pause')endGame('施術を中断した');else if(phase==='sres')openStage();else toTitle()};
 $('pauseBtn').onclick=()=>{phase==='pause'?resumeGame():pauseGame()};$('btnResume').onclick=resumeGame;$('btnPauseQuit').onclick=()=>{endGame('施術を中断した')};
 
-$('pickG').hidden=!gemuUnlocked();setSensei(senseiKey);setBest();renderUra();renderTowel();renderDiff();resize();requestAnimationFrame(loop);
-setTimeout(()=>{['img/sensei_m.webp','img/sensei_f2.webp','img/sensei_g.webp','img/boss_ganko.webp','img/boss_nururi.webp','img/boss_tetsuzan.webp','img/boss_kachiko.webp','img/boss_tetsuko.webp','img/boss_kaicho.webp','img/boss_bucho.webp','img/boss_onigawara.webp'].forEach(p=>{const i=new Image();i.src=p})},1500);
+$('pickG').hidden=!gemuUnlocked();$('pickH').hidden=!hazukiUnlocked();setSensei(senseiKey);setBest();renderUra();renderTowel();renderDiff();resize();requestAnimationFrame(loop);
+setTimeout(()=>{['img/sensei_m.webp','img/sensei_f2.webp','img/sensei_g.webp','img/sensei_h.webp','img/boss_ganko.webp','img/boss_nururi.webp','img/boss_tetsuzan.webp','img/boss_kachiko.webp','img/boss_tetsuko.webp','img/boss_kaicho.webp','img/boss_bucho.webp','img/boss_onigawara.webp'].forEach(p=>{const i=new Image();i.src=p})},1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{});
 })();
 </script>
